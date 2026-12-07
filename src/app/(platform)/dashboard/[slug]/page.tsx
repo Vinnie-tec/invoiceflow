@@ -1,23 +1,19 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import Link from "next/link";
 
 import {
-  Layers3,
   Building2,
-  Plus,
-  ShieldCheck,
   Wallet,
-  CheckCircle2,
-  ArrowUpRight,
+  ShieldCheck,
+  FileText,
+  Check,
 } from "lucide-react";
 
-import {
-  getMyMemberships,
-  requireWorkspace,
-} from "@/features/organizations/queries";
+import { requireUser } from "@/lib/auth/current-user";
 
-import { SignOutButton } from "@/components/auth/sign-out-button";
+import { requireWorkspace } from "@/features/organizations/queries";
+
+import { PageHeader } from "@/components/ui/page-header";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export const metadata: Metadata = {
   title: "Workspace overview",
@@ -29,185 +25,110 @@ type WorkspacePageProps = {
   }>;
 };
 
-async function WorkspaceContent({
+export default async function WorkspacePage({
   params,
 }: WorkspacePageProps) {
   const { slug } = await params;
 
-  const workspace = await requireWorkspace(slug);
+  const workspace = await requireWorkspace(
+    slug,
+    "dashboard:view",
+  );
 
-  const memberships = await getMyMemberships();
+  const user = await requireUser();
 
   const { organization, role } = workspace;
 
+  const summary = [
+    {
+      label: "Organization",
+      value: organization.name,
+      icon: Building2,
+      description: "Your active business workspace",
+    },
+    {
+      label: "Default currency",
+      value: organization.defaultCurrency,
+      icon: Wallet,
+      description: "Your preferred workspace currency",
+    },
+    {
+      label: "Access level",
+      value: role.charAt(0) + role.slice(1).toLowerCase(),
+      icon: ShieldCheck,
+      description: "Your workspace permissions",
+    },
+  ];
+
   return (
-    <main className="workspace">
-      <header className="workspace-header">
-        <Link href="/dashboard" className="brand">
-          <Layers3 size={26} aria-hidden="true" />
-
-          <span className="brand__name">
-            InvoiceFlow.
-          </span>
-        </Link>
-
-        <div className="workspace-header__actions">
-          <Link
-            href="/onboarding"
-            className="button button--secondary"
-          >
-            <Plus size={18} aria-hidden="true" />
-
-            New workspace
-          </Link>
-
-          <SignOutButton />
-        </div>
-      </header>
-
-      <section className="workspace__welcome">
-        <span className="workspace__eyebrow">
-          Workspace overview
-        </span>
-
-        <h1 className="workspace__title">
-          {organization.name}
-        </h1>
-
-        <p className="workspace__description">
-          Your business finances, organized in one place.
-        </p>
-      </section>
+    <div className="overview-page">
+      <PageHeader
+        eyebrow="Your financial workspace"
+        title={`Welcome${user.firstName ? `, ${user.firstName}` : ""}.`}
+        description="A clearer picture of your business starts here."
+      />
 
       <section
-        className="workspace-summary"
-        aria-label="Workspace information"
+        className="overview-summary"
+        aria-label="Workspace summary"
       >
-        <article className="workspace-card">
-          <div className="workspace-card__icon">
-            <Building2 size={22} aria-hidden="true" />
-          </div>
+        {summary.map((item) => {
+          const Icon = item.icon;
 
-          <p className="workspace-card__label">
-            Organization
-          </p>
+          return (
+            <article
+              key={item.label}
+              className="summary-card"
+            >
+              <div className="summary-card__header">
+                <span className="summary-card__label">
+                  {item.label}
+                </span>
 
-          <h2 className="workspace-card__value">
-            {organization.name}
-          </h2>
-        </article>
-
-        <article className="workspace-card">
-          <div className="workspace-card__icon">
-            <Wallet size={22} aria-hidden="true" />
-          </div>
-
-          <p className="workspace-card__label">
-            Default currency
-          </p>
-
-          <h2 className="workspace-card__value">
-            {organization.defaultCurrency}
-          </h2>
-        </article>
-
-        <article className="workspace-card">
-          <div className="workspace-card__icon">
-            <ShieldCheck size={22} aria-hidden="true" />
-          </div>
-
-          <p className="workspace-card__label">
-            Your access level
-          </p>
-
-          <h2 className="workspace-card__value">
-            {role.charAt(0) + role.slice(1).toLowerCase()}
-          </h2>
-        </article>
-      </section>
-
-      <section className="workspace-list">
-        <div className="workspace-list__header">
-          <div>
-            <h2 className="workspace-list__title">
-              Your workspaces
-            </h2>
-
-            <p className="workspace-list__description">
-              Manage and switch between your businesses.
-            </p>
-          </div>
-        </div>
-
-        <div className="workspace-list__items">
-          {memberships.map((membership) => {
-            const item = membership.organization;
-
-            const isActive =
-              item.id === organization.id;
-
-            return (
-              <Link
-                key={item.id}
-                href={`/dashboard/${item.slug}`}
-                aria-current={
-                  isActive ? "page" : undefined
-                }
-                className={`workspace-item${
-                  isActive
-                    ? " workspace-item--active"
-                    : ""
-                }`}
-              >
-                <div className="workspace-item__avatar">
-                  {item.name.charAt(0).toUpperCase()}
-                </div>
-
-                <div className="workspace-item__details">
-                  <h3 className="workspace-item__name">
-                    {item.name}
-                  </h3>
-
-                  <p className="workspace-item__meta">
-                    {membership.role.toLowerCase()} ·{" "}
-                    {item.defaultCurrency}
-                  </p>
-                </div>
-
-                {isActive ? (
-                  <CheckCircle2
-                    size={20}
-                    className="workspace-item__status"
-                    aria-label="Active workspace"
-                  />
-                ) : (
-                  <ArrowUpRight
-                    size={20}
-                    className="workspace-item__arrow"
+                <div className="summary-card__icon">
+                  <Icon
+                    size={21}
                     aria-hidden="true"
                   />
-                )}
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-    </main>
-  );
-}
+                </div>
+              </div>
 
-export default function WorkspacePage(
-  props: WorkspacePageProps,
-) {
-  return (
-    <Suspense
-      fallback={
-        <main className="page-loading" role="status">
-          Loading your organization...
-        </main>
-      }
-    >
-      <WorkspaceContent params={props.params} />
-    </Suspense>
+              <strong className="summary-card__value">
+                {item.value}
+              </strong>
+
+              <p className="summary-card__description">
+                {item.description}
+              </p>
+            </article>
+          );
+        })}
+      </section>
+
+      <section className="overview-activity">
+        <div className="overview-activity__header">
+          <h2 className="overview-activity__title">
+            Your financial activity
+          </h2>
+
+          <span className="overview-activity__status">
+            <Check size={15} aria-hidden="true" />
+            Workspace ready
+          </span>
+        </div>
+
+        <EmptyState
+          icon={<FileText size={32} />}
+          title="A fresh start."
+          description="Your workspace is ready. Client management and invoicing will be available as we introduce those features."
+        />
+      </section>
+
+      <footer className="overview-page__footer">
+        <span>InvoiceFlow.</span>
+
+        <span>Your business, beautifully organized.</span>
+      </footer>
+    </div>
   );
 }
