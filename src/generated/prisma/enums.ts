@@ -16,3 +16,21 @@ export const Role = {
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const ClientStatus = {
+  ACTIVE: 'ACTIVE',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type ClientStatus = (typeof ClientStatus)[keyof typeof ClientStatus]
+
+
+export const AuditAction = {
+  CLIENT_CREATED: 'CLIENT_CREATED',
+  CLIENT_UPDATED: 'CLIENT_UPDATED',
+  CLIENT_ARCHIVED: 'CLIENT_ARCHIVED',
+  CLIENT_RESTORED: 'CLIENT_RESTORED'
+} as const
+
+export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction]

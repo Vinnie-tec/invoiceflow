@@ -39,7 +39,7 @@ export const dashboardNavigation = [
     path: "/clients",
     icon: Users,
     permission: "clients:view",
-    available: false,
+    available: true,
   },
   {
     label: "Payments",
@@ -80,8 +80,5 @@ export function isNavigationActive(
     return pathname === href;
   }
 
-  return (
-    pathname === href ||
-    pathname.startsWith(`${href}/`)
-  );
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
