@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { AppProviders } from "../components/app-providers";
+
+import { AppProviders } from "@/components/app-providers";
+import { AuthProvider } from "@/components/auth-provider";
+
 import "./globals.scss";
 
 export const metadata: Metadata = {
@@ -8,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | InvoiceFlow",
   },
   description:
-    "A modern invoicing and payment reconciliation platform for businesses.",
+    "Modern invoicing, intelligent payment reconciliation, and financial clarity for growing businesses.",
 };
 
 export default function RootLayout({
@@ -17,9 +20,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
-        <AppProviders>{children}</AppProviders>
+        <AppProviders>
+          <AuthProvider>
+            {children}
+          </AuthProvider>
+        </AppProviders>
       </body>
     </html>
   );
