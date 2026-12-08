@@ -36,6 +36,9 @@ model Organization {
   defaultCurrency String @default("NGN") @db.VarChar(3)
 
   memberships Membership[]
+  nextInvoiceNumber Int       @default(1)
+  invoices          Invoice[]
+
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
