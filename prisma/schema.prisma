@@ -35,10 +35,9 @@ model Organization {
   slug            String @unique
   defaultCurrency String @default("NGN") @db.VarChar(3)
 
-  memberships Membership[]
-  nextInvoiceNumber Int       @default(1)
+  memberships       Membership[]
+  nextInvoiceNumber Int          @default(1)
   invoices          Invoice[]
-
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -73,6 +72,10 @@ enum AuditAction {
   CLIENT_UPDATED
   CLIENT_ARCHIVED
   CLIENT_RESTORED
+
+  INVOICE_CREATED
+  INVOICE_UPDATED
+  INVOICE_ISSUED
 }
 
 model Client {
@@ -94,6 +97,8 @@ model Client {
   status     ClientStatus @default(ACTIVE)
   archivedAt DateTime?
   version    Int          @default(1)
+
+  invoices Invoice[]
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
 
@@ -122,4 +127,73 @@ model AuditLog {
 
   @@index([organizationId, createdAt])
   @@index([organizationId, entityType, entityId, createdAt])
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  PARTIALLY_PAID
+  PAID
+  VOID
+}
+
+model Invoice {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  clientId       String @db.Uuid
+
+  number   String?
+  status   InvoiceStatus @default(DRAFT)
+  currency String        @db.VarChar(3)
+
+  sellerName           String
+  clientName           String
+  clientEmail          String
+  clientCompanyName    String?
+  clientBillingAddress String?
+  clientTaxId          String?
+
+  subtotalMinor BigInt @default(0)
+  discountMinor BigInt @default(0)
+  taxRateBps    Int    @default(0)
+  taxMinor      BigInt @default(0)
+  totalMinor    BigInt @default(0)
+  paidMinor     BigInt @default(0)
+
+  dueDate  DateTime  @db.Date
+  issuedAt DateTime?
+  notes    String?
+
+  version Int @default(1)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  client Client @relation(fields: [organizationId, clientId], references: [organizationId, id], onDelete: Restrict)
+
+  items InvoiceItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, number])
+  @@index([organizationId, status, dueDate])
+  @@index([organizationId, createdAt])
+  @@index([organizationId, clientId])
+}
+
+model InvoiceItem {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  invoiceId      String @db.Uuid
+
+  description    String
+  quantity       Int
+  unitPriceMinor BigInt
+  amountMinor    BigInt
+  position       Int
+
+  invoice Invoice @relation(fields: [organizationId, invoiceId], references: [organizationId, id], onDelete: Restrict)
+
+  @@unique([organizationId, invoiceId, position])
 }
