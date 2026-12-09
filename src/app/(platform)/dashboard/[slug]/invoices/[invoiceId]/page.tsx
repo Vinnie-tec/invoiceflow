@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import {
-  ArrowLeft,
-  Pencil,
-  LockKeyhole,
-} from "lucide-react";
+import { PaymentLinkButton } from "@/features/payments/components/payment-link-button";
+
+import { ArrowLeft, Pencil, LockKeyhole } from "lucide-react";
 
 import { PageHeader } from "@/components/ui/page-header";
 
 import { hasPermission } from "@/lib/auth/permissions";
 import { getInvoice } from "@/features/invoices/queries";
 
-import {
-  formatMoney,
-  minorToMajor,
-} from "@/features/invoices/money";
+import { formatMoney, minorToMajor } from "@/features/invoices/money";
 
 import { IssueInvoiceButton } from "@/features/invoices/components/issue-invoice-button";
 
@@ -33,28 +28,23 @@ export default async function InvoiceDetailsPage({
 }) {
   const { slug, invoiceId } = await params;
 
-  const { invoice, workspace } = await getInvoice(
-    slug,
-    invoiceId,
-  );
+  const { invoice, workspace } = await getInvoice(slug, invoiceId);
 
   const isDraft = invoice.status === "DRAFT";
 
-  const canEdit =
-    isDraft &&
-    hasPermission(workspace.role, "invoices:update");
+  const canEdit = isDraft && hasPermission(workspace.role, "invoices:update");
 
-  const canIssue =
-    isDraft &&
+  const canIssue = isDraft && hasPermission(workspace.role, "invoices:send");
+
+  const canSharePayment =
+    (invoice.status === "ISSUED" || invoice.status === "PARTIALLY_PAID") &&
     hasPermission(workspace.role, "invoices:send");
 
   const basePath = `/dashboard/${slug}/invoices`;
 
-  const balanceMinor =
-    invoice.totalMinor - invoice.paidMinor;
+  const balanceMinor = invoice.totalMinor - invoice.paidMinor;
 
-  const money = (value: bigint) =>
-    formatMoney(value, invoice.currency);
+  const money = (value: bigint) => formatMoney(value, invoice.currency);
 
   const formatDate = (date: Date) =>
     new Intl.DateTimeFormat("en-GB", {
@@ -62,13 +52,10 @@ export default async function InvoiceDetailsPage({
       timeZone: "UTC",
     }).format(date);
 
-  const status = invoice.status
-    .toLowerCase()
-    .replaceAll("_", "-");
+  const status = invoice.status.toLowerCase().replaceAll("_", "-");
 
   const overdue =
-    (invoice.status === "ISSUED" ||
-      invoice.status === "PARTIALLY_PAID") &&
+    (invoice.status === "ISSUED" || invoice.status === "PARTIALLY_PAID") &&
     balanceMinor > BigInt(0) &&
     invoice.dueDate.toISOString().slice(0, 10) <
       new Date().toISOString().slice(0, 10);
@@ -103,9 +90,7 @@ export default async function InvoiceDetailsPage({
         </span>
 
         {overdue && (
-          <span className="status-badge status-badge--overdue">
-            Overdue
-          </span>
+          <span className="status-badge status-badge--overdue">Overdue</span>
         )}
 
         {!isDraft && (
@@ -119,37 +104,25 @@ export default async function InvoiceDetailsPage({
       <article className="invoice-document">
         <header className="invoice-document__header">
           <div className="invoice-document__seller">
-            <h2 className="invoice-document__brand">
-              {invoice.sellerName}
-            </h2>
+            <h2 className="invoice-document__brand">{invoice.sellerName}</h2>
 
             <p>Professional invoice</p>
           </div>
 
           <div className="invoice-document__identity">
-            <span className="invoice-document__heading">
-              INVOICE
-            </span>
+            <span className="invoice-document__heading">INVOICE</span>
 
-            <strong>
-              {invoice.number ?? "DRAFT"}
-            </strong>
+            <strong>{invoice.number ?? "DRAFT"}</strong>
           </div>
         </header>
 
         <section className="invoice-document__information">
           <div className="invoice-document__recipient">
-            <span className="invoice-document__label">
-              Bill to
-            </span>
+            <span className="invoice-document__label">Bill to</span>
 
-            <h3>
-              {invoice.clientCompanyName ?? invoice.clientName}
-            </h3>
+            <h3>{invoice.clientCompanyName ?? invoice.clientName}</h3>
 
-            {invoice.clientCompanyName && (
-              <p>{invoice.clientName}</p>
-            )}
+            {invoice.clientCompanyName && <p>{invoice.clientName}</p>}
 
             <p>{invoice.clientEmail}</p>
 
@@ -157,18 +130,14 @@ export default async function InvoiceDetailsPage({
               <p>{invoice.clientBillingAddress}</p>
             )}
 
-            {invoice.clientTaxId && (
-              <p>Tax ID: {invoice.clientTaxId}</p>
-            )}
+            {invoice.clientTaxId && <p>Tax ID: {invoice.clientTaxId}</p>}
           </div>
 
           <dl className="invoice-document__metadata">
             <div>
               <dt>Issue date</dt>
               <dd>
-                {invoice.issuedAt
-                  ? formatDate(invoice.issuedAt)
-                  : "Not issued"}
+                {invoice.issuedAt ? formatDate(invoice.issuedAt) : "Not issued"}
               </dd>
             </div>
 
@@ -221,9 +190,7 @@ export default async function InvoiceDetailsPage({
             </div>
 
             <div>
-              <dt>
-                Tax ({minorToMajor(BigInt(invoice.taxRateBps))}%)
-              </dt>
+              <dt>Tax ({minorToMajor(BigInt(invoice.taxRateBps))}%)</dt>
               <dd>{money(invoice.taxMinor)}</dd>
             </div>
 
@@ -267,6 +234,17 @@ export default async function InvoiceDetailsPage({
             }}
           />
         </section>
+      )}
+
+      {canSharePayment && (
+        <PaymentLinkButton
+          slug={slug}
+          target={{
+            id: invoice.id,
+            version: invoice.version,
+          }}
+          hasExistingLink={Boolean(invoice.paymentTokenHash)}
+        />
       )}
     </div>
   );

@@ -46,7 +46,7 @@ export const dashboardNavigation = [
     path: "/payments",
     icon: CreditCard,
     permission: "payments:view",
-    available: false,
+    available: true,
   },
   {
     label: "Reports",
