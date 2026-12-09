@@ -32,7 +32,7 @@ export const dashboardNavigation = [
     path: "/invoices",
     icon: FileText,
     permission: "invoices:view",
-    available: false,
+    available: true,
   },
   {
     label: "Clients",
