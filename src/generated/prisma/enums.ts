@@ -30,7 +30,21 @@ export const AuditAction = {
   CLIENT_CREATED: 'CLIENT_CREATED',
   CLIENT_UPDATED: 'CLIENT_UPDATED',
   CLIENT_ARCHIVED: 'CLIENT_ARCHIVED',
-  CLIENT_RESTORED: 'CLIENT_RESTORED'
+  CLIENT_RESTORED: 'CLIENT_RESTORED',
+  INVOICE_CREATED: 'INVOICE_CREATED',
+  INVOICE_UPDATED: 'INVOICE_UPDATED',
+  INVOICE_ISSUED: 'INVOICE_ISSUED'
 } as const
 
 export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction]
+
+
+export const InvoiceStatus = {
+  DRAFT: 'DRAFT',
+  ISSUED: 'ISSUED',
+  PARTIALLY_PAID: 'PARTIALLY_PAID',
+  PAID: 'PAID',
+  VOID: 'VOID'
+} as const
+
+export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus]

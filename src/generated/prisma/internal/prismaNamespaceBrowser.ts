@@ -55,7 +55,9 @@ export const ModelName = {
   Organization: 'Organization',
   Membership: 'Membership',
   Client: 'Client',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  Invoice: 'Invoice',
+  InvoiceItem: 'InvoiceItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -93,6 +95,7 @@ export const OrganizationScalarFieldEnum = {
   name: 'name',
   slug: 'slug',
   defaultCurrency: 'defaultCurrency',
+  nextInvoiceNumber: 'nextInvoiceNumber',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -148,6 +151,50 @@ export const AuditLogScalarFieldEnum = {
 } as const
 
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const InvoiceScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  clientId: 'clientId',
+  number: 'number',
+  status: 'status',
+  currency: 'currency',
+  sellerName: 'sellerName',
+  clientName: 'clientName',
+  clientEmail: 'clientEmail',
+  clientCompanyName: 'clientCompanyName',
+  clientBillingAddress: 'clientBillingAddress',
+  clientTaxId: 'clientTaxId',
+  subtotalMinor: 'subtotalMinor',
+  discountMinor: 'discountMinor',
+  taxRateBps: 'taxRateBps',
+  taxMinor: 'taxMinor',
+  totalMinor: 'totalMinor',
+  paidMinor: 'paidMinor',
+  dueDate: 'dueDate',
+  issuedAt: 'issuedAt',
+  notes: 'notes',
+  version: 'version',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
+
+
+export const InvoiceItemScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  description: 'description',
+  quantity: 'quantity',
+  unitPriceMinor: 'unitPriceMinor',
+  amountMinor: 'amountMinor',
+  position: 'position'
+} as const
+
+export type InvoiceItemScalarFieldEnum = (typeof InvoiceItemScalarFieldEnum)[keyof typeof InvoiceItemScalarFieldEnum]
 
 
 export const SortOrder = {
