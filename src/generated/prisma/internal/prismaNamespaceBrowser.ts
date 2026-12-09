@@ -57,7 +57,8 @@ export const ModelName = {
   Client: 'Client',
   AuditLog: 'AuditLog',
   Invoice: 'Invoice',
-  InvoiceItem: 'InvoiceItem'
+  InvoiceItem: 'InvoiceItem',
+  Payment: 'Payment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -96,6 +97,7 @@ export const OrganizationScalarFieldEnum = {
   slug: 'slug',
   defaultCurrency: 'defaultCurrency',
   nextInvoiceNumber: 'nextInvoiceNumber',
+  paystackSubaccountCode: 'paystackSubaccountCode',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -175,6 +177,8 @@ export const InvoiceScalarFieldEnum = {
   dueDate: 'dueDate',
   issuedAt: 'issuedAt',
   notes: 'notes',
+  paymentTokenHash: 'paymentTokenHash',
+  paymentTokenExpiresAt: 'paymentTokenExpiresAt',
   version: 'version',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -195,6 +199,26 @@ export const InvoiceItemScalarFieldEnum = {
 } as const
 
 export type InvoiceItemScalarFieldEnum = (typeof InvoiceItemScalarFieldEnum)[keyof typeof InvoiceItemScalarFieldEnum]
+
+
+export const PaymentScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  provider: 'provider',
+  reference: 'reference',
+  status: 'status',
+  currency: 'currency',
+  amountMinor: 'amountMinor',
+  allocatedMinor: 'allocatedMinor',
+  unappliedMinor: 'unappliedMinor',
+  settlementAccount: 'settlementAccount',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
 export const SortOrder = {

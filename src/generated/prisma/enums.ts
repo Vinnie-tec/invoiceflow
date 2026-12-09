@@ -33,7 +33,10 @@ export const AuditAction = {
   CLIENT_RESTORED: 'CLIENT_RESTORED',
   INVOICE_CREATED: 'INVOICE_CREATED',
   INVOICE_UPDATED: 'INVOICE_UPDATED',
-  INVOICE_ISSUED: 'INVOICE_ISSUED'
+  INVOICE_ISSUED: 'INVOICE_ISSUED',
+  INVOICE_PAYMENT_LINK_CREATED: 'INVOICE_PAYMENT_LINK_CREATED',
+  PAYMENT_INITIALIZED: 'PAYMENT_INITIALIZED',
+  PAYMENT_RECONCILED: 'PAYMENT_RECONCILED'
 } as const
 
 export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction]
@@ -48,3 +51,21 @@ export const InvoiceStatus = {
 } as const
 
 export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus]
+
+
+export const PaymentProvider = {
+  PAYSTACK: 'PAYSTACK',
+  STRIPE: 'STRIPE'
+} as const
+
+export type PaymentProvider = (typeof PaymentProvider)[keyof typeof PaymentProvider]
+
+
+export const PaymentStatus = {
+  PENDING: 'PENDING',
+  INITIALIZATION_UNKNOWN: 'INITIALIZATION_UNKNOWN',
+  SUCCEEDED: 'SUCCEEDED',
+  FAILED: 'FAILED'
+} as const
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
