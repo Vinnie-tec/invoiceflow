@@ -21,4 +21,11 @@ export type PaymentVerificationState =
   | { status: "error"; message: string }
   | { status: "success"; message: string };
 
+export type PaymentRefreshState =
+  | { status: "idle" }
+  | {
+      status: "success" | "info" | "error";
+      message: string;
+    };
+
 export class PaymentRuleError extends Error {}

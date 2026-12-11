@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import {
-  CreditCard,
-  ArrowUpRight,
-  CircleAlert,
-} from "lucide-react";
+import { CreditCard, ArrowUpRight, CircleAlert } from "lucide-react";
 
 import { PageHeader } from "@/components/ui/page-header";
 import { EmptyState } from "@/components/ui/empty-state";
 
 import { getWorkspacePayments } from "@/features/payments/queries";
+import { hasPermission } from "@/lib/auth/permissions";
 
+import { RefreshPaymentButton } from "@/features/payments/components/refresh-payment-button";
 import { formatMoney } from "@/features/invoices/money";
 
 export const metadata: Metadata = {
@@ -25,8 +23,9 @@ export default async function PaymentsPage({
 }) {
   const { slug } = await params;
 
-  const { payments } =
-    await getWorkspacePayments(slug);
+  const { payments, workspace } = await getWorkspacePayments(slug);
+
+  const canReconcile = hasPermission(workspace.role, "payments:reconcile");
 
   const requiresReview = payments.some(
     (payment) => payment.unappliedMinor > BigInt(0),
@@ -45,17 +44,15 @@ export default async function PaymentsPage({
           <CircleAlert size={20} aria-hidden="true" />
 
           <p>
-            Some recent payments contain excess amounts
-            that require reconciliation review.
+            Some recent payments contain excess amounts that require
+            reconciliation review.
           </p>
         </div>
       )}
 
       <section className="payments-directory">
         <header className="payments-directory__header">
-          <h2 className="payments-directory__title">
-            Recent transactions
-          </h2>
+          <h2 className="payments-directory__title">Recent transactions</h2>
 
           <span className="payments-directory__count">
             Latest {payments.length} transactions
@@ -97,25 +94,17 @@ export default async function PaymentsPage({
                   const money = (amount: bigint) =>
                     formatMoney(amount, payment.currency);
 
-                  const statusClass =
-                    payment.status
-                      .toLowerCase()
-                      .replaceAll("_", "-");
+                  const statusClass = payment.status
+                    .toLowerCase()
+                    .replaceAll("_", "-");
 
                   return (
-                    <tr
-                      key={payment.id}
-                      className="payment-table__row"
-                    >
+                    <tr key={payment.id} className="payment-table__row">
                       <td>
                         <div className="payment-table__identity">
-                          <strong>
-                            {payment.invoice.number ?? "Invoice"}
-                          </strong>
+                          <strong>{payment.invoice.number ?? "Invoice"}</strong>
 
-                          <span>
-                            {payment.invoice.clientName}
-                          </span>
+                          <span>{payment.invoice.clientName}</span>
                         </div>
                       </td>
 
@@ -125,9 +114,7 @@ export default async function PaymentsPage({
                         {money(payment.amountMinor)}
                       </td>
 
-                      <td>
-                        {money(payment.allocatedMinor)}
-                      </td>
+                      <td>{money(payment.allocatedMinor)}</td>
 
                       <td
                         className={
@@ -151,23 +138,27 @@ export default async function PaymentsPage({
                         {new Intl.DateTimeFormat("en-GB", {
                           dateStyle: "medium",
                           timeZone: "UTC",
-                        }).format(
-                          payment.verifiedAt ??
-                            payment.createdAt,
-                        )}
+                        }).format(payment.verifiedAt ?? payment.createdAt)}
                       </td>
-
                       <td>
-                        <Link
-                          href={`/dashboard/${slug}/invoices/${payment.invoice.id}`}
-                          className="icon-button"
-                          aria-label={`View invoice ${payment.invoice.number ?? ""}`}
-                        >
-                          <ArrowUpRight
-                            size={18}
-                            aria-hidden="true"
-                          />
-                        </Link>
+                        <div className="payment-table__actions">
+                          {canReconcile &&
+                            payment.provider === "PAYSTACK" &&
+                            payment.status !== "SUCCEEDED" && (
+                              <RefreshPaymentButton
+                                slug={slug}
+                                paymentId={payment.id}
+                              />
+                            )}
+
+                          <Link
+                            href={`/dashboard/${slug}/invoices/${payment.invoice.id}`}
+                            className="icon-button"
+                            aria-label={`View invoice ${payment.invoice.number ?? ""}`}
+                          >
+                            <ArrowUpRight size={18} aria-hidden="true" />
+                          </Link>
+                        </div>
                       </td>
                     </tr>
                   );

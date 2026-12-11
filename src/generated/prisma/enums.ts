@@ -36,7 +36,9 @@ export const AuditAction = {
   INVOICE_ISSUED: 'INVOICE_ISSUED',
   INVOICE_PAYMENT_LINK_CREATED: 'INVOICE_PAYMENT_LINK_CREATED',
   PAYMENT_INITIALIZED: 'PAYMENT_INITIALIZED',
-  PAYMENT_RECONCILED: 'PAYMENT_RECONCILED'
+  PAYMENT_RECONCILED: 'PAYMENT_RECONCILED',
+  PAYMENT_FAILED: 'PAYMENT_FAILED',
+  PAYMENT_ABANDONED: 'PAYMENT_ABANDONED'
 } as const
 
 export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction]
@@ -65,7 +67,17 @@ export const PaymentStatus = {
   PENDING: 'PENDING',
   INITIALIZATION_UNKNOWN: 'INITIALIZATION_UNKNOWN',
   SUCCEEDED: 'SUCCEEDED',
-  FAILED: 'FAILED'
+  FAILED: 'FAILED',
+  ABANDONED: 'ABANDONED'
 } as const
 
 export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
+
+
+export const WebhookEventStatus = {
+  PENDING: 'PENDING',
+  PROCESSED: 'PROCESSED',
+  REVIEW: 'REVIEW'
+} as const
+
+export type WebhookEventStatus = (typeof WebhookEventStatus)[keyof typeof WebhookEventStatus]
