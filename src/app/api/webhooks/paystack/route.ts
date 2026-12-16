@@ -13,7 +13,7 @@ import {
   isValidPaymentReference,
 } from "@/features/payments/tokens";
 
-export const runtime = "nodejs";
+// export const runtime = "nodejs";
 
 const MAX_BODY_BYTES = 256 * 1024;
 

@@ -2,7 +2,7 @@ import { getInvoice } from "@/features/invoices/queries";
 
 import { renderInvoicePdf } from "@/features/invoices/pdf/invoice-pdf";
 
-export const runtime = "nodejs";
+// export const runtime = "nodejs";
 
 export async function GET(
   _request: Request,

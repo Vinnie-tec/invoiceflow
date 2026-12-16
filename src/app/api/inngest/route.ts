@@ -14,7 +14,7 @@ import {
   scheduleInvoiceReminders,
 } from "@/inngest/functions/schedule-invoice-reminders";
 
-export const runtime = "nodejs";
+// export const runtime = "nodejs";
 
 export const { GET, POST, PUT } = serve({
   client: inngest,
