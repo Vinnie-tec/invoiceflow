@@ -4,7 +4,6 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { UserButton } from "@clerk/nextjs";
 
 import {
   Menu,
@@ -25,6 +24,7 @@ import type {
   WorkspaceSummary,
   WorkspaceMembership,
 } from "./types";
+import { AccountControls } from "@/components/auth/account-controls";
 
 type DashboardShellProps = {
   children: ReactNode;
@@ -161,18 +161,7 @@ export function DashboardShell({
               aria-hidden="true"
             />
 
-            <div className="dashboard-account">
-              <UserButton
-                appearance={{
-                  elements: {
-                    rootBox: "dashboard-account__root",
-                    avatarBox: "dashboard-account__avatar",
-                    userButtonTrigger:
-                      "dashboard-account__trigger",
-                  },
-                }}
-              />
-            </div>
+            <AccountControls />
           </div>
         </header>
 

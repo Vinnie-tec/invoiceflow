@@ -1,9 +1,9 @@
 import Link from "next/link";
 import {
-  ArrowUpRight,
   ArrowRight,
   Layers3,
 } from "lucide-react";
+import { AccountControls } from "@/components/auth/account-controls";
 
 export default function HomePage() {
   return (
@@ -16,25 +16,7 @@ export default function HomePage() {
           </span>
         </Link>
 
-        <nav
-          className="landing-header__nav"
-          aria-label="Main navigation"
-        >
-          <Link
-            href="/sign-in"
-            className="button button--ghost"
-          >
-            Sign in
-          </Link>
-
-          <Link
-            href="/sign-up"
-            className="button button--primary"
-          >
-            Get started
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </nav>
+        <AccountControls showAuthLinks />
       </header>
 
       <section className="landing-hero">

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -28,7 +29,7 @@ type ClientPageProps = {
   }>;
 };
 
-export default async function ClientPage({
+async function ClientContent({
   params,
 }: ClientPageProps) {
   const { slug, clientId } = await params;
@@ -195,5 +196,19 @@ export default async function ClientPage({
         </section>
       )}
     </div>
+  );
+}
+
+export default function ClientPage(props: ClientPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="page-loading" role="status">
+          Loading client details...
+        </div>
+      }
+    >
+      <ClientContent {...props} />
+    </Suspense>
   );
 }

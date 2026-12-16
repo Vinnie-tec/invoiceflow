@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -18,7 +19,7 @@ type NewClientPageProps = {
   }>;
 };
 
-export default async function NewClientPage({
+async function NewClientContent({
   params,
 }: NewClientPageProps) {
   const { slug } = await params;
@@ -43,5 +44,19 @@ export default async function NewClientPage({
 
       <ClientForm slug={slug} />
     </div>
+  );
+}
+
+export default function NewClientPage(props: NewClientPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="page-loading" role="status">
+          Preparing the client form...
+        </div>
+      }
+    >
+      <NewClientContent {...props} />
+    </Suspense>
   );
 }

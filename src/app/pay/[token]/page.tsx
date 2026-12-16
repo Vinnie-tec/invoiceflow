@@ -4,13 +4,16 @@ import { CheckCircle2, ShieldCheck } from "lucide-react";
 import { getPublicInvoice } from "@/features/payments/queries";
 import { formatMoney } from "@/features/invoices/money";
 import { CheckoutForm } from "@/features/payments/components/checkout-form";
+import { io } from "next/cache";
 
 async function PublicPaymentContent({
   params,
 }: {
   params: Promise<{ token: string }>;
 }) {
-  const { token } = await params;
+  const { token } = await params;await io();
+
+  await io();
 
   const invoice = await getPublicInvoice(token);
 

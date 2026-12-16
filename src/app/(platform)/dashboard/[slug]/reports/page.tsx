@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 
 import {
@@ -22,7 +23,7 @@ type ReportsPageProps = {
   }>;
 };
 
-export default async function ReportsPage({
+async function ReportsContent({
   params,
   searchParams,
 }: ReportsPageProps) {
@@ -40,5 +41,19 @@ export default async function ReportsPage({
       data={data}
       mode="reports"
     />
+  );
+}
+
+export default function ReportsPage(props: ReportsPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="page-loading" role="status">
+          Loading financial reports...
+        </div>
+      }
+    >
+      <ReportsContent {...props} />
+    </Suspense>
   );
 }

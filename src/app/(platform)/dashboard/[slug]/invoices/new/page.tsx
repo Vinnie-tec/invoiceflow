@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Users } from "lucide-react";
@@ -21,7 +22,7 @@ function getDefaultDueDate(): string {
     .slice(0, 10);
 }
 
-export default async function NewInvoicePage({
+async function NewInvoiceContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -95,5 +96,23 @@ export default async function NewInvoicePage({
         />
       )}
     </div>
+  );
+}
+
+export default function NewInvoicePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="page-loading" role="status">
+          Preparing the invoice form...
+        </div>
+      }
+    >
+      <NewInvoiceContent params={params} />
+    </Suspense>
   );
 }

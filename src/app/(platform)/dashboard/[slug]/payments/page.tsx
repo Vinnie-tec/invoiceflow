@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   title: "Payments",
 };
 
-export default async function PaymentsPage({
+async function PaymentsContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -169,5 +170,23 @@ export default async function PaymentsPage({
         )}
       </section>
     </div>
+  );
+}
+
+export default function PaymentsPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="page-loading" role="status">
+          Loading payments...
+        </div>
+      }
+    >
+      <PaymentsContent params={params} />
+    </Suspense>
   );
 }

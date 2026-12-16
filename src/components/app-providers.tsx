@@ -94,7 +94,6 @@ function ThemeToggle() {
       type="button"
     >
       <span aria-hidden="true">{theme === "light" ? "☾" : "☀"}</span>
-      <span>{nextTheme} mode</span>
     </button>
   );
 }

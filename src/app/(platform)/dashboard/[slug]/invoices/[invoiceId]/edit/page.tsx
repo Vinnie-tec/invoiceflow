@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -23,14 +24,16 @@ export const metadata: Metadata = {
   title: "Edit invoice",
 };
 
-export default async function EditInvoicePage({
-  params,
-}: {
+type EditInvoicePageProps = {
   params: Promise<{
     slug: string;
     invoiceId: string;
   }>;
-}) {
+};
+
+async function EditInvoiceContent({
+  params,
+}: EditInvoicePageProps) {
   const { slug, invoiceId } = await params;
 
   await requireWorkspace(slug, "invoices:update");
@@ -117,5 +120,19 @@ export default async function EditInvoicePage({
         />
       )}
     </div>
+  );
+}
+
+export default function EditInvoicePage(props: EditInvoicePageProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="page-loading" role="status">
+          Preparing the invoice editor...
+        </div>
+      }
+    >
+      <EditInvoiceContent {...props} />
+    </Suspense>
   );
 }

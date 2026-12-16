@@ -34,6 +34,7 @@ export function SignOutButton() {
       disabled={isPending}
       onClick={handleSignOut}
       aria-busy={isPending}
+      aria-label={isPending ? "Signing out" : "Sign out"}
     >
       {isPending ? (
         <LoaderCircle

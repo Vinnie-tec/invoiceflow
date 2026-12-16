@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -22,17 +23,18 @@ export const metadata: Metadata = {
   title: "Invoices",
 };
 
-export default async function InvoicesPage({
-  params,
-  searchParams,
-}: {
+type InvoicesPageProps = {
   params: Promise<{ slug: string }>;
-
   searchParams: Promise<{
     q?: string | string[];
     page?: string | string[];
   }>;
-}) {
+};
+
+async function InvoicesContent({
+  params,
+  searchParams,
+}: InvoicesPageProps) {
   const { slug } = await params;
   const query = await searchParams;
 
@@ -257,5 +259,19 @@ export default async function InvoicesPage({
         )}
       </section>
     </div>
+  );
+}
+
+export default function InvoicesPage(props: InvoicesPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="page-loading" role="status">
+          Loading invoices...
+        </div>
+      }
+    >
+      <InvoicesContent {...props} />
+    </Suspense>
   );
 }

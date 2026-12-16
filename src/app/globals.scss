@@ -144,7 +144,7 @@ img {
   align-items: center;
   justify-content: space-between;
   margin: 0 auto;
-  padding: 1.65rem 10rem 1.65rem 0;
+  padding: 1.65rem 4rem 1.65rem 0;
   animation: rise-in 650ms both;
 }
 
@@ -169,6 +169,63 @@ img {
   display: flex;
   align-items: center;
   gap: 0.65rem;
+}
+
+.account-controls {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.account-controls--landing {
+  justify-content: flex-end;
+}
+
+.account-controls--landing .account-controls__identity {
+  max-width: 13rem;
+}
+
+.account-controls--dashboard .account-controls__identity {
+  max-width: 10rem;
+}
+
+.account-controls__avatar {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--primary-strong);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.account-controls__identity {
+  display: grid;
+  min-width: 0;
+  gap: 0.15rem;
+}
+
+.account-controls__name,
+.account-controls__email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-controls__name {
+  color: var(--foreground);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.account-controls__email {
+  color: var(--muted);
+  font-size: 0.7rem;
 }
 
 .button {
@@ -298,19 +355,19 @@ img {
 .theme-toggle {
   position: fixed;
   z-index: 10;
-  top: 1.25rem;
-  right: 1.5rem;
-  display: inline-flex;
-  min-height: 2.65rem;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 0.85rem;
+  top: 0.85rem;
+  right: 0.85rem;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface-raised);
   color: var(--foreground);
   box-shadow: 0 5px 18px rgb(20 22 26 / 7%);
-  font-size: 0.78rem;
+  font-size: 1rem;
   backdrop-filter: blur(14px);
   transition:
     border-color 180ms ease,
@@ -732,13 +789,12 @@ img {
 @media (max-width: 720px) {
   .landing-header {
     width: calc(100% - 2rem);
-    padding: 1.15rem 8.5rem 1.15rem 0;
+    padding: 1.15rem 3.5rem 1.15rem 0;
   }
 
   .theme-toggle {
-    top: 1rem;
-    right: 1rem;
-    min-height: 2.5rem;
+    top: 0.75rem;
+    right: 0.75rem;
   }
 
   .landing-header__nav {
@@ -3343,6 +3399,23 @@ a.dashboard-nav__link:hover {
 
   .dashboard-topbar__actions {
     gap: 0.55rem;
+  }
+
+  .account-controls__email {
+    display: none;
+  }
+
+  .account-controls--dashboard .account-controls__identity {
+    max-width: 6rem;
+  }
+
+  .account-controls--landing .account-controls__identity {
+    max-width: 7rem;
+  }
+
+  .account-controls--dashboard .sign-out-button {
+    min-height: 2.35rem;
+    padding: 0.45rem 0.55rem;
   }
 
   .dashboard-topbar__divider {

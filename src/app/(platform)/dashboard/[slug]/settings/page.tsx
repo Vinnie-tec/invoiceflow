@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 
 import {
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
   title: "Workspace settings",
 };
 
-export default async function SettingsPage({
+async function SettingsContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -435,5 +436,23 @@ export default async function SettingsPage({
         </p>
       </section>
     </div>
+  );
+}
+
+export default function SettingsPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="page-loading" role="status">
+          Loading workspace settings...
+        </div>
+      }
+    >
+      <SettingsContent params={params} />
+    </Suspense>
   );
 }
