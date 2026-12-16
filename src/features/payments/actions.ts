@@ -103,13 +103,16 @@ export async function generatePaymentLink(
       });
     });
   } catch (error) {
+    if (process.env.NODE_ENV === "development") {
+      console.error("[Checkout preparation failed]", error);
+    }
+
     return {
       status: "error",
-
       message:
         error instanceof PaymentRuleError
           ? error.message
-          : "Unable to generate payment link.",
+          : "Unable to prepare your payment.",
     };
   }
 
