@@ -67,7 +67,7 @@ export const dashboardNavigation = [
     path: "/settings",
     icon: Settings,
     permission: "organization:manage",
-    available: false,
+    available: true,
   },
 ] satisfies NavigationItem[];
 

@@ -14,7 +14,8 @@ export type Permission =
   | "members:manage"
   | "organization:manage"
   | "payment-settings:manage"
-  | "audit:view";
+  | "audit:view"
+  | "invoices:void";
 
 const rolePermissions: Record<Role, readonly Permission[]> = {
   OWNER: [
@@ -32,6 +33,7 @@ const rolePermissions: Record<Role, readonly Permission[]> = {
     "organization:manage",
     "payment-settings:manage",
     "audit:view",
+    "invoices:void",
   ],
 
   ACCOUNTANT: [
@@ -57,9 +59,6 @@ const rolePermissions: Record<Role, readonly Permission[]> = {
   ],
 };
 
-export function hasPermission(
-  role: Role,
-  permission: Permission,
-): boolean {
+export function hasPermission(role: Role, permission: Permission): boolean {
   return rolePermissions[role].includes(permission);
 }

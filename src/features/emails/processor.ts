@@ -4,28 +4,15 @@ import { Resend } from "resend";
 
 import { prisma } from "@/lib/prisma";
 
-import {
-  renderInvoicePdf,
-} from "@/features/invoices/pdf/invoice-pdf";
+import { renderInvoicePdf } from "@/features/invoices/pdf/invoice-pdf";
 
-import {
-  getAppUrl,
-  hashPaymentToken,
-} from "@/features/payments/tokens";
+import { getAppUrl, hashPaymentToken } from "@/features/payments/tokens";
 
-import {
-  PAYSTACK_MIN_NGN_MINOR,
-} from "@/features/payments/providers/paystack";
+import { PAYSTACK_MIN_NGN_MINOR } from "@/features/payments/providers/paystack";
 
-import {
-  getEmailConfig,
-  deriveEmailPaymentToken,
-} from "./config";
+import { getEmailConfig, deriveEmailPaymentToken } from "./config";
 
-import {
-  buildInvoiceEmail,
-  escapeHtml,
-} from "./templates";
+import { buildInvoiceEmail, escapeHtml } from "./templates";
 
 const MAX_ATTEMPTS = 6;
 const RETRY_WINDOW_MS = 20 * 60 * 60 * 1000;
@@ -45,6 +32,7 @@ function loadDelivery(id: string) {
           organization: {
             select: {
               paystackSubaccountCode: true,
+              onlinePaymentsEnabled: true,
             },
           },
         },
@@ -62,20 +50,14 @@ export async function processEmailDelivery(id: string) {
 
   const job = await loadDelivery(id);
 
-  if (
-    !job ||
-    job.status !== "QUEUED" ||
-    job.nextAttemptAt > new Date()
-  ) {
+  if (!job || job.status !== "QUEUED" || job.nextAttemptAt > new Date()) {
     return { outcome: "skipped" };
   }
 
   if (
     job.attempts >= MAX_ATTEMPTS ||
-    (
-      job.firstAttemptAt &&
-      Date.now() - job.firstAttemptAt.getTime() >= RETRY_WINDOW_MS
-    )
+    (job.firstAttemptAt &&
+      Date.now() - job.firstAttemptAt.getTime() >= RETRY_WINDOW_MS)
   ) {
     await prisma.emailDelivery.updateMany({
       where: {
@@ -111,9 +93,7 @@ export async function processEmailDelivery(id: string) {
         increment: 1,
       },
 
-      nextAttemptAt: new Date(
-        Date.now() + CLAIM_LEASE_MS,
-      ),
+      nextAttemptAt: new Date(Date.now() + CLAIM_LEASE_MS),
     },
   });
 
@@ -148,28 +128,18 @@ export async function processEmailDelivery(id: string) {
       return { outcome: "review" };
     }
 
-    const outstanding =
-      invoice.totalMinor - invoice.paidMinor;
+    const outstanding = invoice.totalMinor - invoice.paidMinor;
 
     const payable =
-      (invoice.status === "ISSUED" ||
-        invoice.status === "PARTIALLY_PAID") &&
+      (invoice.status === "ISSUED" || invoice.status === "PARTIALLY_PAID") &&
       outstanding > BigInt(0);
 
-    if (
-      !payable ||
-      (
-        job.kind === "REMINDER" &&
-        !invoice.remindersEnabled
-      )
-    ) {
+    if (!payable || (job.kind === "REMINDER" && !invoice.remindersEnabled)) {
       await prisma.emailDelivery.updateMany({
         where: claimWhere,
 
         data: {
-          status: job.firstAttemptAt
-            ? "REVIEW"
-            : "SKIPPED",
+          status: job.firstAttemptAt ? "REVIEW" : "SKIPPED",
 
           lastError: "INVOICE_NO_LONGER_ELIGIBLE",
         },
@@ -182,27 +152,20 @@ export async function processEmailDelivery(id: string) {
 
     // Persist the exact payload before contacting Resend.
     if (!job.firstAttemptAt) {
-      const template = buildInvoiceEmail(
-        invoice,
-        job.kind,
-      );
+      const template = buildInvoiceEmail(invoice, job.kind);
 
       const supportsPaymentLink =
+        invoice.organization.onlinePaymentsEnabled &&
         invoice.currency === "NGN" &&
         Boolean(invoice.organization.paystackSubaccountCode) &&
         outstanding >= PAYSTACK_MIN_NGN_MINOR;
 
       const token = supportsPaymentLink
-        ? deriveEmailPaymentToken(
-            job.id,
-            config.linkSecret,
-          )
+        ? deriveEmailPaymentToken(job.id, config.linkSecret)
         : null;
 
       const pdf =
-        job.kind === "INVOICE"
-          ? await renderInvoicePdf(invoice)
-          : null;
+        job.kind === "INVOICE" ? await renderInvoicePdf(invoice) : null;
 
       const saved = await prisma.emailDelivery.updateMany({
         where: {
@@ -215,20 +178,14 @@ export async function processEmailDelivery(id: string) {
 
           fromAddress: config.from,
 
-          attachment: pdf
-            ? new Uint8Array(pdf)
-            : null,
+          attachment: pdf ? new Uint8Array(pdf) : null,
 
           linkOrigin: token ? getAppUrl() : null,
 
-          paymentTokenHash: token
-            ? hashPaymentToken(token)
-            : null,
+          paymentTokenHash: token ? hashPaymentToken(token) : null,
 
           paymentTokenExpiresAt: token
-            ? new Date(
-                Date.now() + 30 * 24 * 60 * 60 * 1000,
-              )
+            ? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
             : null,
 
           firstAttemptAt: new Date(),
@@ -265,10 +222,7 @@ export async function processEmailDelivery(id: string) {
     let html = prepared.bodyHtml;
 
     if (prepared.paymentTokenHash) {
-      const token = deriveEmailPaymentToken(
-        prepared.id,
-        config.linkSecret,
-      );
+      const token = deriveEmailPaymentToken(prepared.id, config.linkSecret);
 
       if (
         !prepared.linkOrigin ||
@@ -328,18 +282,13 @@ export async function processEmailDelivery(id: string) {
       !latest ||
       !["ISSUED", "PARTIALLY_PAID"].includes(latest.status) ||
       latest.paidMinor >= latest.totalMinor ||
-      (
-        job.kind === "REMINDER" &&
-        !latest.remindersEnabled
-      )
+      (job.kind === "REMINDER" && !latest.remindersEnabled)
     ) {
       await prisma.emailDelivery.updateMany({
         where: claimWhere,
 
         data: {
-          status: job.firstAttemptAt
-            ? "REVIEW"
-            : "SKIPPED",
+          status: job.firstAttemptAt ? "REVIEW" : "SKIPPED",
 
           lastError: "INVOICE_NO_LONGER_ELIGIBLE",
         },
@@ -348,10 +297,7 @@ export async function processEmailDelivery(id: string) {
       return { outcome: "skipped" };
     }
 
-    if (
-      Date.now() - prepared.firstAttemptAt.getTime() >=
-      RETRY_WINDOW_MS
-    ) {
+    if (Date.now() - prepared.firstAttemptAt.getTime() >= RETRY_WINDOW_MS) {
       await prisma.emailDelivery.updateMany({
         where: claimWhere,
 
@@ -440,9 +386,7 @@ export async function processEmailDelivery(id: string) {
         status: exhausted ? "REVIEW" : "QUEUED",
         lastError: failureReason,
 
-        nextAttemptAt: new Date(
-          Date.now() + 2 ** (attempt - 1) * 60 * 1000,
-        ),
+        nextAttemptAt: new Date(Date.now() + 2 ** (attempt - 1) * 60 * 1000),
       },
     });
 

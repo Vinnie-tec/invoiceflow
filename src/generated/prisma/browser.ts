@@ -67,3 +67,8 @@ export type WebhookEvent = Prisma.WebhookEventModel
  * 
  */
 export type EmailDelivery = Prisma.EmailDeliveryModel
+/**
+ * Model OrganizationInvitation
+ * 
+ */
+export type OrganizationInvitation = Prisma.OrganizationInvitationModel

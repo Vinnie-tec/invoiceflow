@@ -28,10 +28,12 @@ export type AggregateOrganization = {
 
 export type OrganizationAvgAggregateOutputType = {
   nextInvoiceNumber: number | null
+  version: number | null
 }
 
 export type OrganizationSumAggregateOutputType = {
   nextInvoiceNumber: number | null
+  version: number | null
 }
 
 export type OrganizationMinAggregateOutputType = {
@@ -41,6 +43,8 @@ export type OrganizationMinAggregateOutputType = {
   defaultCurrency: string | null
   nextInvoiceNumber: number | null
   paystackSubaccountCode: string | null
+  version: number | null
+  onlinePaymentsEnabled: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -52,6 +56,8 @@ export type OrganizationMaxAggregateOutputType = {
   defaultCurrency: string | null
   nextInvoiceNumber: number | null
   paystackSubaccountCode: string | null
+  version: number | null
+  onlinePaymentsEnabled: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -63,6 +69,8 @@ export type OrganizationCountAggregateOutputType = {
   defaultCurrency: number
   nextInvoiceNumber: number
   paystackSubaccountCode: number
+  version: number
+  onlinePaymentsEnabled: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -71,10 +79,12 @@ export type OrganizationCountAggregateOutputType = {
 
 export type OrganizationAvgAggregateInputType = {
   nextInvoiceNumber?: true
+  version?: true
 }
 
 export type OrganizationSumAggregateInputType = {
   nextInvoiceNumber?: true
+  version?: true
 }
 
 export type OrganizationMinAggregateInputType = {
@@ -84,6 +94,8 @@ export type OrganizationMinAggregateInputType = {
   defaultCurrency?: true
   nextInvoiceNumber?: true
   paystackSubaccountCode?: true
+  version?: true
+  onlinePaymentsEnabled?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -95,6 +107,8 @@ export type OrganizationMaxAggregateInputType = {
   defaultCurrency?: true
   nextInvoiceNumber?: true
   paystackSubaccountCode?: true
+  version?: true
+  onlinePaymentsEnabled?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -106,6 +120,8 @@ export type OrganizationCountAggregateInputType = {
   defaultCurrency?: true
   nextInvoiceNumber?: true
   paystackSubaccountCode?: true
+  version?: true
+  onlinePaymentsEnabled?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -204,6 +220,8 @@ export type OrganizationGroupByOutputType = {
   defaultCurrency: string
   nextInvoiceNumber: number
   paystackSubaccountCode: string | null
+  version: number
+  onlinePaymentsEnabled: boolean
   createdAt: Date
   updatedAt: Date
   _count: OrganizationCountAggregateOutputType | null
@@ -238,10 +256,13 @@ export type OrganizationWhereInput = {
   defaultCurrency?: Prisma.StringFilter<"Organization"> | string
   nextInvoiceNumber?: Prisma.IntFilter<"Organization"> | number
   paystackSubaccountCode?: Prisma.StringNullableFilter<"Organization"> | string | null
+  version?: Prisma.IntFilter<"Organization"> | number
+  onlinePaymentsEnabled?: Prisma.BoolFilter<"Organization"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   memberships?: Prisma.MembershipListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
+  invitations?: Prisma.OrganizationInvitationListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   clients?: Prisma.ClientListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
@@ -254,10 +275,13 @@ export type OrganizationOrderByWithRelationInput = {
   defaultCurrency?: Prisma.SortOrder
   nextInvoiceNumber?: Prisma.SortOrder
   paystackSubaccountCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  version?: Prisma.SortOrder
+  onlinePaymentsEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
+  invitations?: Prisma.OrganizationInvitationOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
   clients?: Prisma.ClientOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
@@ -273,10 +297,13 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Organization"> | string
   defaultCurrency?: Prisma.StringFilter<"Organization"> | string
   nextInvoiceNumber?: Prisma.IntFilter<"Organization"> | number
+  version?: Prisma.IntFilter<"Organization"> | number
+  onlinePaymentsEnabled?: Prisma.BoolFilter<"Organization"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   memberships?: Prisma.MembershipListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
+  invitations?: Prisma.OrganizationInvitationListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   clients?: Prisma.ClientListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
@@ -289,6 +316,8 @@ export type OrganizationOrderByWithAggregationInput = {
   defaultCurrency?: Prisma.SortOrder
   nextInvoiceNumber?: Prisma.SortOrder
   paystackSubaccountCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  version?: Prisma.SortOrder
+  onlinePaymentsEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OrganizationCountOrderByAggregateInput
@@ -308,6 +337,8 @@ export type OrganizationScalarWhereWithAggregatesInput = {
   defaultCurrency?: Prisma.StringWithAggregatesFilter<"Organization"> | string
   nextInvoiceNumber?: Prisma.IntWithAggregatesFilter<"Organization"> | number
   paystackSubaccountCode?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
+  version?: Prisma.IntWithAggregatesFilter<"Organization"> | number
+  onlinePaymentsEnabled?: Prisma.BoolWithAggregatesFilter<"Organization"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
 }
@@ -319,10 +350,13 @@ export type OrganizationCreateInput = {
   defaultCurrency?: string
   nextInvoiceNumber?: number
   paystackSubaccountCode?: string | null
+  version?: number
+  onlinePaymentsEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.PaymentCreateNestedManyWithoutOrganizationInput
   clients?: Prisma.ClientCreateNestedManyWithoutOrganizationInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
@@ -335,10 +369,13 @@ export type OrganizationUncheckedCreateInput = {
   defaultCurrency?: string
   nextInvoiceNumber?: number
   paystackSubaccountCode?: string | null
+  version?: number
+  onlinePaymentsEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrganizationInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutOrganizationInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
@@ -351,10 +388,13 @@ export type OrganizationUpdateInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
   paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutOrganizationNestedInput
   clients?: Prisma.ClientUpdateManyWithoutOrganizationNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
@@ -367,10 +407,13 @@ export type OrganizationUncheckedUpdateInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
   paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutOrganizationNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -383,6 +426,8 @@ export type OrganizationCreateManyInput = {
   defaultCurrency?: string
   nextInvoiceNumber?: number
   paystackSubaccountCode?: string | null
+  version?: number
+  onlinePaymentsEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -394,6 +439,8 @@ export type OrganizationUpdateManyMutationInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
   paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -405,6 +452,8 @@ export type OrganizationUncheckedUpdateManyInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
   paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -416,12 +465,15 @@ export type OrganizationCountOrderByAggregateInput = {
   defaultCurrency?: Prisma.SortOrder
   nextInvoiceNumber?: Prisma.SortOrder
   paystackSubaccountCode?: Prisma.SortOrder
+  version?: Prisma.SortOrder
+  onlinePaymentsEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type OrganizationAvgOrderByAggregateInput = {
   nextInvoiceNumber?: Prisma.SortOrder
+  version?: Prisma.SortOrder
 }
 
 export type OrganizationMaxOrderByAggregateInput = {
@@ -431,6 +483,8 @@ export type OrganizationMaxOrderByAggregateInput = {
   defaultCurrency?: Prisma.SortOrder
   nextInvoiceNumber?: Prisma.SortOrder
   paystackSubaccountCode?: Prisma.SortOrder
+  version?: Prisma.SortOrder
+  onlinePaymentsEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -442,12 +496,15 @@ export type OrganizationMinOrderByAggregateInput = {
   defaultCurrency?: Prisma.SortOrder
   nextInvoiceNumber?: Prisma.SortOrder
   paystackSubaccountCode?: Prisma.SortOrder
+  version?: Prisma.SortOrder
+  onlinePaymentsEnabled?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type OrganizationSumOrderByAggregateInput = {
   nextInvoiceNumber?: Prisma.SortOrder
+  version?: Prisma.SortOrder
 }
 
 export type OrganizationScalarRelationFilter = {
@@ -461,6 +518,10 @@ export type IntFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type OrganizationCreateNestedOneWithoutMembershipsInput = {
@@ -533,6 +594,20 @@ export type OrganizationUpdateOneRequiredWithoutPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPaymentsInput, Prisma.OrganizationUpdateWithoutPaymentsInput>, Prisma.OrganizationUncheckedUpdateWithoutPaymentsInput>
 }
 
+export type OrganizationCreateNestedOneWithoutInvitationsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutInvitationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvitationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutInvitationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvitationsInput
+  upsert?: Prisma.OrganizationUpsertWithoutInvitationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutInvitationsInput, Prisma.OrganizationUpdateWithoutInvitationsInput>, Prisma.OrganizationUncheckedUpdateWithoutInvitationsInput>
+}
+
 export type OrganizationCreateWithoutMembershipsInput = {
   id?: string
   name: string
@@ -540,9 +615,12 @@ export type OrganizationCreateWithoutMembershipsInput = {
   defaultCurrency?: string
   nextInvoiceNumber?: number
   paystackSubaccountCode?: string | null
+  version?: number
+  onlinePaymentsEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.PaymentCreateNestedManyWithoutOrganizationInput
   clients?: Prisma.ClientCreateNestedManyWithoutOrganizationInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
@@ -555,9 +633,12 @@ export type OrganizationUncheckedCreateWithoutMembershipsInput = {
   defaultCurrency?: string
   nextInvoiceNumber?: number
   paystackSubaccountCode?: string | null
+  version?: number
+  onlinePaymentsEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrganizationInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutOrganizationInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
@@ -586,9 +667,12 @@ export type OrganizationUpdateWithoutMembershipsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
   paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutOrganizationNestedInput
   clients?: Prisma.ClientUpdateManyWithoutOrganizationNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
@@ -601,9 +685,12 @@ export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
   paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutOrganizationNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -616,10 +703,13 @@ export type OrganizationCreateWithoutClientsInput = {
   defaultCurrency?: string
   nextInvoiceNumber?: number
   paystackSubaccountCode?: string | null
+  version?: number
+  onlinePaymentsEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.PaymentCreateNestedManyWithoutOrganizationInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
@@ -631,10 +721,13 @@ export type OrganizationUncheckedCreateWithoutClientsInput = {
   defaultCurrency?: string
   nextInvoiceNumber?: number
   paystackSubaccountCode?: string | null
+  version?: number
+  onlinePaymentsEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrganizationInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -662,10 +755,13 @@ export type OrganizationUpdateWithoutClientsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
   paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutOrganizationNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
@@ -677,10 +773,13 @@ export type OrganizationUncheckedUpdateWithoutClientsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
   paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -692,10 +791,13 @@ export type OrganizationCreateWithoutAuditLogsInput = {
   defaultCurrency?: string
   nextInvoiceNumber?: number
   paystackSubaccountCode?: string | null
+  version?: number
+  onlinePaymentsEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.PaymentCreateNestedManyWithoutOrganizationInput
   clients?: Prisma.ClientCreateNestedManyWithoutOrganizationInput
 }
@@ -707,10 +809,13 @@ export type OrganizationUncheckedCreateWithoutAuditLogsInput = {
   defaultCurrency?: string
   nextInvoiceNumber?: number
   paystackSubaccountCode?: string | null
+  version?: number
+  onlinePaymentsEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrganizationInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -738,10 +843,13 @@ export type OrganizationUpdateWithoutAuditLogsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
   paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutOrganizationNestedInput
   clients?: Prisma.ClientUpdateManyWithoutOrganizationNestedInput
 }
@@ -753,10 +861,13 @@ export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
   paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -768,9 +879,12 @@ export type OrganizationCreateWithoutInvoicesInput = {
   defaultCurrency?: string
   nextInvoiceNumber?: number
   paystackSubaccountCode?: string | null
+  version?: number
+  onlinePaymentsEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.PaymentCreateNestedManyWithoutOrganizationInput
   clients?: Prisma.ClientCreateNestedManyWithoutOrganizationInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
@@ -783,9 +897,12 @@ export type OrganizationUncheckedCreateWithoutInvoicesInput = {
   defaultCurrency?: string
   nextInvoiceNumber?: number
   paystackSubaccountCode?: string | null
+  version?: number
+  onlinePaymentsEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrganizationInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutOrganizationInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
@@ -814,9 +931,12 @@ export type OrganizationUpdateWithoutInvoicesInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
   paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutOrganizationNestedInput
   clients?: Prisma.ClientUpdateManyWithoutOrganizationNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
@@ -829,9 +949,12 @@ export type OrganizationUncheckedUpdateWithoutInvoicesInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
   paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutOrganizationNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -844,10 +967,13 @@ export type OrganizationCreateWithoutPaymentsInput = {
   defaultCurrency?: string
   nextInvoiceNumber?: number
   paystackSubaccountCode?: string | null
+  version?: number
+  onlinePaymentsEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
   clients?: Prisma.ClientCreateNestedManyWithoutOrganizationInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
@@ -859,10 +985,13 @@ export type OrganizationUncheckedCreateWithoutPaymentsInput = {
   defaultCurrency?: string
   nextInvoiceNumber?: number
   paystackSubaccountCode?: string | null
+  version?: number
+  onlinePaymentsEnabled?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutOrganizationInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -890,10 +1019,13 @@ export type OrganizationUpdateWithoutPaymentsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
   paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
   clients?: Prisma.ClientUpdateManyWithoutOrganizationNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
@@ -905,10 +1037,101 @@ export type OrganizationUncheckedUpdateWithoutPaymentsInput = {
   defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
   nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
   paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutInvitationsInput = {
+  id?: string
+  name: string
+  slug: string
+  defaultCurrency?: string
+  nextInvoiceNumber?: number
+  paystackSubaccountCode?: string | null
+  version?: number
+  onlinePaymentsEnabled?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutOrganizationInput
+  clients?: Prisma.ClientCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutInvitationsInput = {
+  id?: string
+  name: string
+  slug: string
+  defaultCurrency?: string
+  nextInvoiceNumber?: number
+  paystackSubaccountCode?: string | null
+  version?: number
+  onlinePaymentsEnabled?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutInvitationsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutInvitationsInput>
+}
+
+export type OrganizationUpsertWithoutInvitationsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvitationsInput, Prisma.OrganizationUncheckedUpdateWithoutInvitationsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutInvitationsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutInvitationsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvitationsInput, Prisma.OrganizationUncheckedUpdateWithoutInvitationsInput>
+}
+
+export type OrganizationUpdateWithoutInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutOrganizationNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  nextInvoiceNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  paystackSubaccountCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  onlinePaymentsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutOrganizationNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -921,6 +1144,7 @@ export type OrganizationUncheckedUpdateWithoutPaymentsInput = {
 export type OrganizationCountOutputType = {
   memberships: number
   invoices: number
+  invitations: number
   payments: number
   clients: number
   auditLogs: number
@@ -929,6 +1153,7 @@ export type OrganizationCountOutputType = {
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | OrganizationCountOutputTypeCountMembershipsArgs
   invoices?: boolean | OrganizationCountOutputTypeCountInvoicesArgs
+  invitations?: boolean | OrganizationCountOutputTypeCountInvitationsArgs
   payments?: boolean | OrganizationCountOutputTypeCountPaymentsArgs
   clients?: boolean | OrganizationCountOutputTypeCountClientsArgs
   auditLogs?: boolean | OrganizationCountOutputTypeCountAuditLogsArgs
@@ -961,6 +1186,13 @@ export type OrganizationCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime
 /**
  * OrganizationCountOutputType without action
  */
+export type OrganizationCountOutputTypeCountInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrganizationInvitationWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
 export type OrganizationCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PaymentWhereInput
 }
@@ -987,10 +1219,13 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   defaultCurrency?: boolean
   nextInvoiceNumber?: boolean
   paystackSubaccountCode?: boolean
+  version?: boolean
+  onlinePaymentsEnabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   memberships?: boolean | Prisma.Organization$membershipsArgs<ExtArgs>
   invoices?: boolean | Prisma.Organization$invoicesArgs<ExtArgs>
+  invitations?: boolean | Prisma.Organization$invitationsArgs<ExtArgs>
   payments?: boolean | Prisma.Organization$paymentsArgs<ExtArgs>
   clients?: boolean | Prisma.Organization$clientsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.Organization$auditLogsArgs<ExtArgs>
@@ -1004,6 +1239,8 @@ export type OrganizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   defaultCurrency?: boolean
   nextInvoiceNumber?: boolean
   paystackSubaccountCode?: boolean
+  version?: boolean
+  onlinePaymentsEnabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["organization"]>
@@ -1015,6 +1252,8 @@ export type OrganizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   defaultCurrency?: boolean
   nextInvoiceNumber?: boolean
   paystackSubaccountCode?: boolean
+  version?: boolean
+  onlinePaymentsEnabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["organization"]>
@@ -1026,14 +1265,17 @@ export type OrganizationSelectScalar = {
   defaultCurrency?: boolean
   nextInvoiceNumber?: boolean
   paystackSubaccountCode?: boolean
+  version?: boolean
+  onlinePaymentsEnabled?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "defaultCurrency" | "nextInvoiceNumber" | "paystackSubaccountCode" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
+export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "defaultCurrency" | "nextInvoiceNumber" | "paystackSubaccountCode" | "version" | "onlinePaymentsEnabled" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
 export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | Prisma.Organization$membershipsArgs<ExtArgs>
   invoices?: boolean | Prisma.Organization$invoicesArgs<ExtArgs>
+  invitations?: boolean | Prisma.Organization$invitationsArgs<ExtArgs>
   payments?: boolean | Prisma.Organization$paymentsArgs<ExtArgs>
   clients?: boolean | Prisma.Organization$clientsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.Organization$auditLogsArgs<ExtArgs>
@@ -1047,6 +1289,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
   objects: {
     memberships: Prisma.$MembershipPayload<ExtArgs>[]
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
+    invitations: Prisma.$OrganizationInvitationPayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
     clients: Prisma.$ClientPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
@@ -1058,6 +1301,8 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     defaultCurrency: string
     nextInvoiceNumber: number
     paystackSubaccountCode: string | null
+    version: number
+    onlinePaymentsEnabled: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["organization"]>
@@ -1456,6 +1701,7 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   readonly [Symbol.toStringTag]: "PrismaPromise"
   memberships<T extends Prisma.Organization$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoices<T extends Prisma.Organization$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invitations<T extends Prisma.Organization$invitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$invitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Organization$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   clients<T extends Prisma.Organization$clientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$clientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.Organization$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1494,6 +1740,8 @@ export interface OrganizationFieldRefs {
   readonly defaultCurrency: Prisma.FieldRef<"Organization", 'String'>
   readonly nextInvoiceNumber: Prisma.FieldRef<"Organization", 'Int'>
   readonly paystackSubaccountCode: Prisma.FieldRef<"Organization", 'String'>
+  readonly version: Prisma.FieldRef<"Organization", 'Int'>
+  readonly onlinePaymentsEnabled: Prisma.FieldRef<"Organization", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Organization", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Organization", 'DateTime'>
 }
@@ -1934,6 +2182,30 @@ export type Organization$invoicesArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
+}
+
+/**
+ * Organization.invitations
+ */
+export type Organization$invitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationInvitation
+   */
+  select?: Prisma.OrganizationInvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationInvitation
+   */
+  omit?: Prisma.OrganizationInvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationInvitationInclude<ExtArgs> | null
+  where?: Prisma.OrganizationInvitationWhereInput
+  orderBy?: Prisma.OrganizationInvitationOrderByWithRelationInput | Prisma.OrganizationInvitationOrderByWithRelationInput[]
+  cursor?: Prisma.OrganizationInvitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrganizationInvitationScalarFieldEnum | Prisma.OrganizationInvitationScalarFieldEnum[]
 }
 
 /**

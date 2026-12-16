@@ -41,6 +41,11 @@ model Organization {
 
   paystackSubaccountCode String? @unique
 
+  version               Int     @default(1)
+  onlinePaymentsEnabled Boolean @default(true)
+
+  invitations OrganizationInvitation[]
+
   payments Payment[]
 
   createdAt DateTime @default(now())
@@ -55,6 +60,8 @@ model Membership {
   userId         String @db.Uuid
   organizationId String @db.Uuid
   role           Role   @default(VIEWER)
+
+  version Int @default(1)
 
   user         User         @relation(fields: [userId], references: [id], onDelete: Restrict)
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
@@ -91,6 +98,15 @@ enum AuditAction {
   INVOICE_EMAIL_QUEUED
   INVOICE_EMAIL_ACCEPTED
   INVOICE_REMINDERS_CHANGED
+
+  ORGANIZATION_UPDATED
+  PAYMENT_SETTINGS_UPDATED
+  MEMBER_INVITED
+  MEMBER_JOINED
+  MEMBER_ROLE_UPDATED
+  MEMBER_REMOVED
+  INVITATION_REVOKED
+  INVOICE_VOIDED
 }
 
 model Client {
@@ -346,4 +362,31 @@ model EmailDelivery {
   @@index([status, nextAttemptAt])
   @@index([organizationId, invoiceId, createdAt])
   @@index([organizationId, invoiceId, kind, status])
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+}
+
+model OrganizationInvitation {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+
+  email     String
+  role      Role
+  tokenHash String @unique
+
+  status     InvitationStatus @default(PENDING)
+  expiresAt  DateTime
+  acceptedAt DateTime?
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([organizationId, email])
+  @@index([organizationId, status, expiresAt])
 }

@@ -41,7 +41,15 @@ export const AuditAction = {
   PAYMENT_ABANDONED: 'PAYMENT_ABANDONED',
   INVOICE_EMAIL_QUEUED: 'INVOICE_EMAIL_QUEUED',
   INVOICE_EMAIL_ACCEPTED: 'INVOICE_EMAIL_ACCEPTED',
-  INVOICE_REMINDERS_CHANGED: 'INVOICE_REMINDERS_CHANGED'
+  INVOICE_REMINDERS_CHANGED: 'INVOICE_REMINDERS_CHANGED',
+  ORGANIZATION_UPDATED: 'ORGANIZATION_UPDATED',
+  PAYMENT_SETTINGS_UPDATED: 'PAYMENT_SETTINGS_UPDATED',
+  MEMBER_INVITED: 'MEMBER_INVITED',
+  MEMBER_JOINED: 'MEMBER_JOINED',
+  MEMBER_ROLE_UPDATED: 'MEMBER_ROLE_UPDATED',
+  MEMBER_REMOVED: 'MEMBER_REMOVED',
+  INVITATION_REVOKED: 'INVITATION_REVOKED',
+  INVOICE_VOIDED: 'INVOICE_VOIDED'
 } as const
 
 export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction]
@@ -102,3 +110,12 @@ export const EmailDeliveryStatus = {
 } as const
 
 export type EmailDeliveryStatus = (typeof EmailDeliveryStatus)[keyof typeof EmailDeliveryStatus]
+
+
+export const InvitationStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  REVOKED: 'REVOKED'
+} as const
+
+export type InvitationStatus = (typeof InvitationStatus)[keyof typeof InvitationStatus]

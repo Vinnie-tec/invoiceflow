@@ -19,10 +19,7 @@ import {
   getAppUrl,
 } from "./tokens";
 
-import {
-  paystackGateway,
-  PAYSTACK_MIN_NGN_MINOR,
-} from "./providers/paystack";
+import { paystackGateway, PAYSTACK_MIN_NGN_MINOR } from "./providers/paystack";
 
 import { reconcilePaystackPayment } from "./reconciliation";
 
@@ -37,10 +34,7 @@ export async function generatePaymentLink(
   slug: string,
   target: unknown,
 ): Promise<PaymentLinkState> {
-  const workspace = await requireWorkspace(
-    slug,
-    "invoices:send",
-  );
+  const workspace = await requireWorkspace(slug, "invoices:send");
 
   const validated = invoiceTargetSchema.safeParse(target);
 
@@ -56,9 +50,7 @@ export async function generatePaymentLink(
 
   const token = createPaymentToken();
 
-  const expiresAt = new Date(
-    Date.now() + 30 * 24 * 60 * 60 * 1000,
-  );
+  const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
 
   let url: string;
 
@@ -132,10 +124,7 @@ export async function initializeCheckout(
   token: unknown,
   amount: unknown,
 ): Promise<CheckoutActionState> {
-  if (
-    !isValidPaymentToken(token) ||
-    typeof amount !== "string"
-  ) {
+  if (!isValidPaymentToken(token) || typeof amount !== "string") {
     return {
       status: "error",
       message: "Invalid payment request.",
@@ -183,7 +172,7 @@ export async function initializeCheckout(
     paymentContext = await runSerializable(async (tx) => {
       const invoice = await tx.invoice.findFirst({
         where: {
-         ...publicInvoiceTokenWhere(token),
+          ...publicInvoiceTokenWhere(token),
 
           status: {
             in: ["ISSUED", "PARTIALLY_PAID"],
@@ -194,6 +183,7 @@ export async function initializeCheckout(
           organization: {
             select: {
               paystackSubaccountCode: true,
+              onlinePaymentsEnabled: true,
             },
           },
         },
@@ -211,8 +201,13 @@ export async function initializeCheckout(
         );
       }
 
-      const settlementAccount =
-        invoice.organization.paystackSubaccountCode;
+      if (!invoice.organization.onlinePaymentsEnabled) {
+        throw new PaymentRuleError(
+          "Online payments are currently disabled for this business.",
+        );
+      }
+
+      const settlementAccount = invoice.organization.paystackSubaccountCode;
 
       if (!settlementAccount) {
         throw new PaymentRuleError(
@@ -220,8 +215,7 @@ export async function initializeCheckout(
         );
       }
 
-      const balance =
-        invoice.totalMinor - invoice.paidMinor;
+      const balance = invoice.totalMinor - invoice.paidMinor;
 
       if (amountMinor > balance) {
         throw new PaymentRuleError(
@@ -231,10 +225,7 @@ export async function initializeCheckout(
 
       const remaining = balance - amountMinor;
 
-      if (
-        remaining > BigInt(0) &&
-        remaining < PAYSTACK_MIN_NGN_MINOR
-      ) {
+      if (remaining > BigInt(0) && remaining < PAYSTACK_MIN_NGN_MINOR) {
         throw new PaymentRuleError(
           "Please pay the full balance or leave at least ₦50 outstanding.",
         );
@@ -385,8 +376,7 @@ export async function verifyPayment(
       };
     }
 
-    const verified =
-      await paystackGateway.verify(reference);
+    const verified = await paystackGateway.verify(reference);
 
     if (verified.reference !== reference) {
       return {
@@ -403,16 +393,13 @@ export async function verifyPayment(
       };
     }
 
-    const result =
-      await reconcilePaystackPayment(verified);
+    const result = await reconcilePaystackPayment(verified);
 
     const basePath = `/dashboard/${result.slug}`;
 
     revalidatePath(basePath);
     revalidatePath(`${basePath}/invoices`);
-    revalidatePath(
-      `${basePath}/invoices/${result.invoiceId}`,
-    );
+    revalidatePath(`${basePath}/invoices/${result.invoiceId}`);
     revalidatePath(`${basePath}/payments`);
 
     return {

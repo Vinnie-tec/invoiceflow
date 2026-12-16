@@ -5,9 +5,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireWorkspace } from "@/features/organizations/queries";
 
-import {
-  isValidPaymentToken,
-} from "./tokens";
+import { isValidPaymentToken } from "./tokens";
 import { publicInvoiceTokenWhere } from "./public-access";
 import { PAYSTACK_MIN_NGN_MINOR } from "./providers/paystack";
 
@@ -18,7 +16,7 @@ export async function getPublicInvoice(token: string) {
 
   const invoice = await prisma.invoice.findFirst({
     where: {
-     ...publicInvoiceTokenWhere(token),
+      ...publicInvoiceTokenWhere(token),
 
       status: {
         in: ["ISSUED", "PARTIALLY_PAID", "PAID"],
@@ -37,6 +35,7 @@ export async function getPublicInvoice(token: string) {
       organization: {
         select: {
           paystackSubaccountCode: true,
+          onlinePaymentsEnabled: true,
         },
       },
     },
@@ -46,14 +45,14 @@ export async function getPublicInvoice(token: string) {
     notFound();
   }
 
-  const balanceMinor =
-    invoice.totalMinor - invoice.paidMinor;
+  const balanceMinor = invoice.totalMinor - invoice.paidMinor;
 
-  const canPay =
-    invoice.currency === "NGN" &&
-    Boolean(invoice.organization.paystackSubaccountCode) &&
-    balanceMinor >= PAYSTACK_MIN_NGN_MINOR &&
-    invoice.status !== "PAID";
+const canPay =
+  invoice.organization.onlinePaymentsEnabled &&
+  invoice.currency === "NGN" &&
+  Boolean(invoice.organization.paystackSubaccountCode) &&
+  balanceMinor >= PAYSTACK_MIN_NGN_MINOR &&
+  invoice.status !== "PAID";
 
   return {
     number: invoice.number,
@@ -69,10 +68,7 @@ export async function getPublicInvoice(token: string) {
 }
 
 export async function getWorkspacePayments(slug: string) {
-  const workspace = await requireWorkspace(
-    slug,
-    "payments:view",
-  );
+  const workspace = await requireWorkspace(slug, "payments:view");
 
   const payments = await prisma.payment.findMany({
     where: {
@@ -100,10 +96,7 @@ export async function getWorkspacePayments(slug: string) {
       },
     },
 
-    orderBy: [
-      { createdAt: "desc" },
-      { id: "desc" },
-    ],
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
 
     take: 50,
   });
