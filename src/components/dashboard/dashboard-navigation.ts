@@ -53,7 +53,7 @@ export const dashboardNavigation = [
     path: "/reports",
     icon: ChartColumn,
     permission: "reports:view",
-    available: false,
+    available: true,
   },
   {
     label: "Audit log",
