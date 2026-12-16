@@ -199,6 +199,9 @@ model Invoice {
   issuedAt DateTime?
   notes    String?
 
+  voidedAt   DateTime?
+  voidReason String?
+
   paymentTokenHash      String?   @unique
   paymentTokenExpiresAt DateTime?
 

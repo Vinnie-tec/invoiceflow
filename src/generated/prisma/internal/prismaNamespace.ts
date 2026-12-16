@@ -1384,6 +1384,8 @@ export const InvoiceScalarFieldEnum = {
   dueDate: 'dueDate',
   issuedAt: 'issuedAt',
   notes: 'notes',
+  voidedAt: 'voidedAt',
+  voidReason: 'voidReason',
   paymentTokenHash: 'paymentTokenHash',
   paymentTokenExpiresAt: 'paymentTokenExpiresAt',
   version: 'version',

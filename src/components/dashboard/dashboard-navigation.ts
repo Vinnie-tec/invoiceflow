@@ -60,7 +60,7 @@ export const dashboardNavigation = [
     path: "/audit",
     icon: ScrollText,
     permission: "audit:view",
-    available: false,
+    available: true,
   },
   {
     label: "Settings",

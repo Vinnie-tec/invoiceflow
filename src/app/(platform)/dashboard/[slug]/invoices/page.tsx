@@ -37,31 +37,14 @@ export default async function InvoicesPage({
   const query = await searchParams;
 
   const search =
-    typeof query.q === "string"
-      ? query.q.trim().slice(0, 100)
-      : "";
+    typeof query.q === "string" ? query.q.trim().slice(0, 100) : "";
 
-  const requestedPage =
-    typeof query.page === "string"
-      ? Number(query.page)
-      : 1;
+  const requestedPage = typeof query.page === "string" ? Number(query.page) : 1;
 
-  const {
-    invoices,
-    total,
-    totalPages,
-    currentPage,
-    workspace,
-  } = await getInvoices(
-    slug,
-    search,
-    requestedPage,
-  );
+  const { invoices, total, totalPages, currentPage, workspace } =
+    await getInvoices(slug, search, requestedPage);
 
-  const canCreate = hasPermission(
-    workspace.role,
-    "invoices:create",
-  );
+  const canCreate = hasPermission(workspace.role, "invoices:create");
 
   const basePath = `/dashboard/${slug}/invoices`;
 
@@ -87,10 +70,7 @@ export default async function InvoicesPage({
         description="Create invoices, track balances and manage your billing."
         actions={
           canCreate ? (
-            <Link
-              href={`${basePath}/new`}
-              className="button button--primary"
-            >
+            <Link href={`${basePath}/new`} className="button button--primary">
               <Plus size={18} aria-hidden="true" />
               Create invoice
             </Link>
@@ -100,13 +80,9 @@ export default async function InvoicesPage({
 
       <section className="invoice-directory">
         <header className="invoice-directory__header">
-          <h2 className="invoice-directory__title">
-            All invoices
-          </h2>
+          <h2 className="invoice-directory__title">All invoices</h2>
 
-          <span className="invoice-directory__count">
-            {total} invoice(s)
-          </span>
+          <span className="invoice-directory__count">{total} invoice(s)</span>
         </header>
 
         <form
@@ -129,18 +105,12 @@ export default async function InvoicesPage({
             />
           </div>
 
-          <button
-            type="submit"
-            className="button button--secondary"
-          >
+          <button type="submit" className="button button--secondary">
             Search
           </button>
 
           {search && (
-            <Link
-              href={basePath}
-              className="invoice-toolbar__reset"
-            >
+            <Link href={basePath} className="invoice-toolbar__reset">
               Clear search
             </Link>
           )}
@@ -149,11 +119,7 @@ export default async function InvoicesPage({
         {invoices.length === 0 ? (
           <EmptyState
             icon={<FileText size={32} />}
-            title={
-              search
-                ? "No matching invoices."
-                : "No invoices yet."
-            }
+            title={search ? "No matching invoices." : "No invoices yet."}
             description={
               search
                 ? "Try searching for another client or invoice number."
@@ -189,28 +155,20 @@ export default async function InvoicesPage({
 
                 <tbody>
                   {invoices.map((invoice) => {
-                    const balance =
-                      invoice.totalMinor - invoice.paidMinor;
+                    const balance = invoice.totalMinor - invoice.paidMinor;
 
                     const overdue =
                       (invoice.status === "ISSUED" ||
                         invoice.status === "PARTIALLY_PAID") &&
                       balance > BigInt(0) &&
-                      invoice.dueDate
-                        .toISOString()
-                        .slice(0, 10) < today;
+                      invoice.dueDate.toISOString().slice(0, 10) < today;
 
                     const status = overdue
                       ? "overdue"
-                      : invoice.status
-                          .toLowerCase()
-                          .replaceAll("_", "-");
+                      : invoice.status.toLowerCase().replaceAll("_", "-");
 
                     return (
-                      <tr
-                        key={invoice.id}
-                        className="invoice-table__row"
-                      >
+                      <tr key={invoice.id} className="invoice-table__row">
                         <td>
                           <Link
                             href={`${basePath}/${invoice.id}`}
@@ -221,8 +179,7 @@ export default async function InvoicesPage({
                         </td>
 
                         <td>
-                          {invoice.clientCompanyName ??
-                            invoice.clientName}
+                          {invoice.clientCompanyName ?? invoice.clientName}
                         </td>
 
                         <td>
@@ -243,19 +200,14 @@ export default async function InvoicesPage({
                         </td>
 
                         <td className="invoice-table__amount">
-                          {formatMoney(
-                            invoice.totalMinor,
-                            invoice.currency,
-                          )}
+                          {formatMoney(invoice.totalMinor, invoice.currency)}
                         </td>
 
                         <td>
-                          {invoice.status === "DRAFT"
+                          {invoice.status === "DRAFT" ||
+                          invoice.status === "VOID"
                             ? "—"
-                            : formatMoney(
-                                balance,
-                                invoice.currency,
-                              )}
+                            : formatMoney(balance, invoice.currency)}
                         </td>
 
                         <td>
@@ -264,10 +216,7 @@ export default async function InvoicesPage({
                             className="icon-button"
                             aria-label={`View ${invoice.number ?? "draft invoice"}`}
                           >
-                            <ArrowUpRight
-                              size={18}
-                              aria-hidden="true"
-                            />
+                            <ArrowUpRight size={18} aria-hidden="true" />
                           </Link>
                         </td>
                       </tr>
@@ -277,10 +226,7 @@ export default async function InvoicesPage({
               </table>
             </div>
 
-            <nav
-              className="pagination"
-              aria-label="Invoice pagination"
-            >
+            <nav className="pagination" aria-label="Invoice pagination">
               <span className="pagination__summary">
                 Page {currentPage} of {totalPages}
               </span>

@@ -69,6 +69,8 @@ export type InvoiceMinAggregateOutputType = {
   dueDate: Date | null
   issuedAt: Date | null
   notes: string | null
+  voidedAt: Date | null
+  voidReason: string | null
   paymentTokenHash: string | null
   paymentTokenExpiresAt: Date | null
   version: number | null
@@ -99,6 +101,8 @@ export type InvoiceMaxAggregateOutputType = {
   dueDate: Date | null
   issuedAt: Date | null
   notes: string | null
+  voidedAt: Date | null
+  voidReason: string | null
   paymentTokenHash: string | null
   paymentTokenExpiresAt: Date | null
   version: number | null
@@ -129,6 +133,8 @@ export type InvoiceCountAggregateOutputType = {
   dueDate: number
   issuedAt: number
   notes: number
+  voidedAt: number
+  voidReason: number
   paymentTokenHash: number
   paymentTokenExpiresAt: number
   version: number
@@ -181,6 +187,8 @@ export type InvoiceMinAggregateInputType = {
   dueDate?: true
   issuedAt?: true
   notes?: true
+  voidedAt?: true
+  voidReason?: true
   paymentTokenHash?: true
   paymentTokenExpiresAt?: true
   version?: true
@@ -211,6 +219,8 @@ export type InvoiceMaxAggregateInputType = {
   dueDate?: true
   issuedAt?: true
   notes?: true
+  voidedAt?: true
+  voidReason?: true
   paymentTokenHash?: true
   paymentTokenExpiresAt?: true
   version?: true
@@ -241,6 +251,8 @@ export type InvoiceCountAggregateInputType = {
   dueDate?: true
   issuedAt?: true
   notes?: true
+  voidedAt?: true
+  voidReason?: true
   paymentTokenHash?: true
   paymentTokenExpiresAt?: true
   version?: true
@@ -358,6 +370,8 @@ export type InvoiceGroupByOutputType = {
   dueDate: Date
   issuedAt: Date | null
   notes: string | null
+  voidedAt: Date | null
+  voidReason: string | null
   paymentTokenHash: string | null
   paymentTokenExpiresAt: Date | null
   version: number
@@ -411,6 +425,8 @@ export type InvoiceWhereInput = {
   dueDate?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   issuedAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  voidedAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
+  voidReason?: Prisma.StringNullableFilter<"Invoice"> | string | null
   paymentTokenHash?: Prisma.StringNullableFilter<"Invoice"> | string | null
   paymentTokenExpiresAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   version?: Prisma.IntFilter<"Invoice"> | number
@@ -446,6 +462,8 @@ export type InvoiceOrderByWithRelationInput = {
   dueDate?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  voidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  voidReason?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentTokenHash?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentTokenExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   version?: Prisma.SortOrder
@@ -487,6 +505,8 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   dueDate?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   issuedAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  voidedAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
+  voidReason?: Prisma.StringNullableFilter<"Invoice"> | string | null
   paymentTokenExpiresAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   version?: Prisma.IntFilter<"Invoice"> | number
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
@@ -521,6 +541,8 @@ export type InvoiceOrderByWithAggregationInput = {
   dueDate?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  voidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  voidReason?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentTokenHash?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentTokenExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   version?: Prisma.SortOrder
@@ -559,6 +581,8 @@ export type InvoiceScalarWhereWithAggregatesInput = {
   dueDate?: Prisma.DateTimeWithAggregatesFilter<"Invoice"> | Date | string
   issuedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Invoice"> | Date | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
+  voidedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Invoice"> | Date | string | null
+  voidReason?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   paymentTokenHash?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   paymentTokenExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Invoice"> | Date | string | null
   version?: Prisma.IntWithAggregatesFilter<"Invoice"> | number
@@ -587,6 +611,8 @@ export type InvoiceCreateInput = {
   dueDate: Date | string
   issuedAt?: Date | string | null
   notes?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
   paymentTokenHash?: string | null
   paymentTokenExpiresAt?: Date | string | null
   version?: number
@@ -622,6 +648,8 @@ export type InvoiceUncheckedCreateInput = {
   dueDate: Date | string
   issuedAt?: Date | string | null
   notes?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
   paymentTokenHash?: string | null
   paymentTokenExpiresAt?: Date | string | null
   version?: number
@@ -653,6 +681,8 @@ export type InvoiceUpdateInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -688,6 +718,8 @@ export type InvoiceUncheckedUpdateInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -721,6 +753,8 @@ export type InvoiceCreateManyInput = {
   dueDate: Date | string
   issuedAt?: Date | string | null
   notes?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
   paymentTokenHash?: string | null
   paymentTokenExpiresAt?: Date | string | null
   version?: number
@@ -749,6 +783,8 @@ export type InvoiceUpdateManyMutationInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -779,6 +815,8 @@ export type InvoiceUncheckedUpdateManyInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -829,6 +867,8 @@ export type InvoiceCountOrderByAggregateInput = {
   dueDate?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  voidedAt?: Prisma.SortOrder
+  voidReason?: Prisma.SortOrder
   paymentTokenHash?: Prisma.SortOrder
   paymentTokenExpiresAt?: Prisma.SortOrder
   version?: Prisma.SortOrder
@@ -869,6 +909,8 @@ export type InvoiceMaxOrderByAggregateInput = {
   dueDate?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  voidedAt?: Prisma.SortOrder
+  voidReason?: Prisma.SortOrder
   paymentTokenHash?: Prisma.SortOrder
   paymentTokenExpiresAt?: Prisma.SortOrder
   version?: Prisma.SortOrder
@@ -899,6 +941,8 @@ export type InvoiceMinOrderByAggregateInput = {
   dueDate?: Prisma.SortOrder
   issuedAt?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  voidedAt?: Prisma.SortOrder
+  voidReason?: Prisma.SortOrder
   paymentTokenHash?: Prisma.SortOrder
   paymentTokenExpiresAt?: Prisma.SortOrder
   version?: Prisma.SortOrder
@@ -1080,6 +1124,8 @@ export type InvoiceCreateWithoutOrganizationInput = {
   dueDate: Date | string
   issuedAt?: Date | string | null
   notes?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
   paymentTokenHash?: string | null
   paymentTokenExpiresAt?: Date | string | null
   version?: number
@@ -1113,6 +1159,8 @@ export type InvoiceUncheckedCreateWithoutOrganizationInput = {
   dueDate: Date | string
   issuedAt?: Date | string | null
   notes?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
   paymentTokenHash?: string | null
   paymentTokenExpiresAt?: Date | string | null
   version?: number
@@ -1175,6 +1223,8 @@ export type InvoiceScalarWhereInput = {
   dueDate?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   issuedAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  voidedAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
+  voidReason?: Prisma.StringNullableFilter<"Invoice"> | string | null
   paymentTokenHash?: Prisma.StringNullableFilter<"Invoice"> | string | null
   paymentTokenExpiresAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   version?: Prisma.IntFilter<"Invoice"> | number
@@ -1203,6 +1253,8 @@ export type InvoiceCreateWithoutClientInput = {
   dueDate: Date | string
   issuedAt?: Date | string | null
   notes?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
   paymentTokenHash?: string | null
   paymentTokenExpiresAt?: Date | string | null
   version?: number
@@ -1235,6 +1287,8 @@ export type InvoiceUncheckedCreateWithoutClientInput = {
   dueDate: Date | string
   issuedAt?: Date | string | null
   notes?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
   paymentTokenHash?: string | null
   paymentTokenExpiresAt?: Date | string | null
   version?: number
@@ -1292,6 +1346,8 @@ export type InvoiceCreateWithoutItemsInput = {
   dueDate: Date | string
   issuedAt?: Date | string | null
   notes?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
   paymentTokenHash?: string | null
   paymentTokenExpiresAt?: Date | string | null
   version?: number
@@ -1326,6 +1382,8 @@ export type InvoiceUncheckedCreateWithoutItemsInput = {
   dueDate: Date | string
   issuedAt?: Date | string | null
   notes?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
   paymentTokenHash?: string | null
   paymentTokenExpiresAt?: Date | string | null
   version?: number
@@ -1372,6 +1430,8 @@ export type InvoiceUpdateWithoutItemsInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1406,6 +1466,8 @@ export type InvoiceUncheckedUpdateWithoutItemsInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1436,6 +1498,8 @@ export type InvoiceCreateWithoutPaymentsInput = {
   dueDate: Date | string
   issuedAt?: Date | string | null
   notes?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
   paymentTokenHash?: string | null
   paymentTokenExpiresAt?: Date | string | null
   version?: number
@@ -1470,6 +1534,8 @@ export type InvoiceUncheckedCreateWithoutPaymentsInput = {
   dueDate: Date | string
   issuedAt?: Date | string | null
   notes?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
   paymentTokenHash?: string | null
   paymentTokenExpiresAt?: Date | string | null
   version?: number
@@ -1516,6 +1582,8 @@ export type InvoiceUpdateWithoutPaymentsInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1550,6 +1618,8 @@ export type InvoiceUncheckedUpdateWithoutPaymentsInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1580,6 +1650,8 @@ export type InvoiceCreateWithoutEmailDeliveriesInput = {
   dueDate: Date | string
   issuedAt?: Date | string | null
   notes?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
   paymentTokenHash?: string | null
   paymentTokenExpiresAt?: Date | string | null
   version?: number
@@ -1614,6 +1686,8 @@ export type InvoiceUncheckedCreateWithoutEmailDeliveriesInput = {
   dueDate: Date | string
   issuedAt?: Date | string | null
   notes?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
   paymentTokenHash?: string | null
   paymentTokenExpiresAt?: Date | string | null
   version?: number
@@ -1660,6 +1734,8 @@ export type InvoiceUpdateWithoutEmailDeliveriesInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1694,6 +1770,8 @@ export type InvoiceUncheckedUpdateWithoutEmailDeliveriesInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1725,6 +1803,8 @@ export type InvoiceCreateManyOrganizationInput = {
   dueDate: Date | string
   issuedAt?: Date | string | null
   notes?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
   paymentTokenHash?: string | null
   paymentTokenExpiresAt?: Date | string | null
   version?: number
@@ -1753,6 +1833,8 @@ export type InvoiceUpdateWithoutOrganizationInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1786,6 +1868,8 @@ export type InvoiceUncheckedUpdateWithoutOrganizationInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1818,6 +1902,8 @@ export type InvoiceUncheckedUpdateManyWithoutOrganizationInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1846,6 +1932,8 @@ export type InvoiceCreateManyClientInput = {
   dueDate: Date | string
   issuedAt?: Date | string | null
   notes?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
   paymentTokenHash?: string | null
   paymentTokenExpiresAt?: Date | string | null
   version?: number
@@ -1874,6 +1962,8 @@ export type InvoiceUpdateWithoutClientInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1906,6 +1996,8 @@ export type InvoiceUncheckedUpdateWithoutClientInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1937,6 +2029,8 @@ export type InvoiceUncheckedUpdateManyWithoutClientInput = {
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2016,6 +2110,8 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   dueDate?: boolean
   issuedAt?: boolean
   notes?: boolean
+  voidedAt?: boolean
+  voidReason?: boolean
   paymentTokenHash?: boolean
   paymentTokenExpiresAt?: boolean
   version?: boolean
@@ -2052,6 +2148,8 @@ export type InvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   dueDate?: boolean
   issuedAt?: boolean
   notes?: boolean
+  voidedAt?: boolean
+  voidReason?: boolean
   paymentTokenHash?: boolean
   paymentTokenExpiresAt?: boolean
   version?: boolean
@@ -2084,6 +2182,8 @@ export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   dueDate?: boolean
   issuedAt?: boolean
   notes?: boolean
+  voidedAt?: boolean
+  voidReason?: boolean
   paymentTokenHash?: boolean
   paymentTokenExpiresAt?: boolean
   version?: boolean
@@ -2116,6 +2216,8 @@ export type InvoiceSelectScalar = {
   dueDate?: boolean
   issuedAt?: boolean
   notes?: boolean
+  voidedAt?: boolean
+  voidReason?: boolean
   paymentTokenHash?: boolean
   paymentTokenExpiresAt?: boolean
   version?: boolean
@@ -2123,7 +2225,7 @@ export type InvoiceSelectScalar = {
   updatedAt?: boolean
 }
 
-export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "clientId" | "number" | "status" | "currency" | "sellerName" | "clientName" | "clientEmail" | "clientCompanyName" | "clientBillingAddress" | "clientTaxId" | "remindersEnabled" | "subtotalMinor" | "discountMinor" | "taxRateBps" | "taxMinor" | "totalMinor" | "paidMinor" | "dueDate" | "issuedAt" | "notes" | "paymentTokenHash" | "paymentTokenExpiresAt" | "version" | "createdAt" | "updatedAt", ExtArgs["result"]["invoice"]>
+export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "clientId" | "number" | "status" | "currency" | "sellerName" | "clientName" | "clientEmail" | "clientCompanyName" | "clientBillingAddress" | "clientTaxId" | "remindersEnabled" | "subtotalMinor" | "discountMinor" | "taxRateBps" | "taxMinor" | "totalMinor" | "paidMinor" | "dueDate" | "issuedAt" | "notes" | "voidedAt" | "voidReason" | "paymentTokenHash" | "paymentTokenExpiresAt" | "version" | "createdAt" | "updatedAt", ExtArgs["result"]["invoice"]>
 export type InvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   emailDeliveries?: boolean | Prisma.Invoice$emailDeliveriesArgs<ExtArgs>
   payments?: boolean | Prisma.Invoice$paymentsArgs<ExtArgs>
@@ -2173,6 +2275,8 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     dueDate: Date
     issuedAt: Date | null
     notes: string | null
+    voidedAt: Date | null
+    voidReason: string | null
     paymentTokenHash: string | null
     paymentTokenExpiresAt: Date | null
     version: number
@@ -2628,6 +2732,8 @@ export interface InvoiceFieldRefs {
   readonly dueDate: Prisma.FieldRef<"Invoice", 'DateTime'>
   readonly issuedAt: Prisma.FieldRef<"Invoice", 'DateTime'>
   readonly notes: Prisma.FieldRef<"Invoice", 'String'>
+  readonly voidedAt: Prisma.FieldRef<"Invoice", 'DateTime'>
+  readonly voidReason: Prisma.FieldRef<"Invoice", 'String'>
   readonly paymentTokenHash: Prisma.FieldRef<"Invoice", 'String'>
   readonly paymentTokenExpiresAt: Prisma.FieldRef<"Invoice", 'DateTime'>
   readonly version: Prisma.FieldRef<"Invoice", 'Int'>

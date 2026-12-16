@@ -309,8 +309,12 @@ function InvoicePdf({ invoice }: { invoice: InvoiceWithItems }) {
 }
 
 export async function renderInvoicePdf(invoice: InvoiceWithItems) {
-  if (invoice.status === "DRAFT" || !invoice.number) {
-    throw new Error("Only finalized invoices can be exported.");
+  if (
+    invoice.status === "DRAFT" ||
+    invoice.status === "VOID" ||
+    !invoice.number
+  ) {
+    throw new Error("Invoice PDF unavailable.");
   }
 
   return renderToBuffer(<InvoicePdf invoice={invoice} />);

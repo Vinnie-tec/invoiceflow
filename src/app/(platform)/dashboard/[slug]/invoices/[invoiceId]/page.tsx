@@ -15,6 +15,9 @@ import { formatMoney, minorToMajor } from "@/features/invoices/money";
 import { IssueInvoiceButton } from "@/features/invoices/components/issue-invoice-button";
 
 import { InvoiceEmailControls } from "@/features/emails/components/invoice-email-controls";
+import { voidInvoice } from "@/features/invoices/void-invoice";
+
+import { AdminForm } from "@/features/administration/components/admin-form";
 
 export const metadata: Metadata = {
   title: "Invoice details",
@@ -59,6 +62,10 @@ export default async function InvoiceDetailsPage({
     }).format(date);
 
   const status = invoice.status.toLowerCase().replaceAll("_", "-");
+  const canVoid =
+    invoice.status === "ISSUED" &&
+    invoice.paidMinor === BigInt(0) &&
+    hasPermission(workspace.role, "invoices:void");
 
   const overdue =
     (invoice.status === "ISSUED" || invoice.status === "PARTIALLY_PAID") &&
@@ -89,8 +96,7 @@ export default async function InvoiceDetailsPage({
           ) : undefined
         }
       />
-
-      {!isDraft && invoice.number && (
+      {!isDraft && invoice.status !== "VOID" && invoice.number && (
         <div className="invoice-download">
           <a
             href={`${basePath}/${invoice.id}/pdf`}
@@ -119,6 +125,61 @@ export default async function InvoiceDetailsPage({
           </span>
         )}
       </div>
+
+      {invoice.status === "VOID" && (
+        <section className="invoice-void-notice" role="status">
+          <h2>Invoice voided</h2>
+
+          <p>This invoice has been cancelled and is no longer payable.</p>
+
+          {invoice.voidReason && <p>Reason: {invoice.voidReason}</p>}
+
+          {invoice.voidedAt && (
+            <time dateTime={invoice.voidedAt.toISOString()}>
+              {formatDate(invoice.voidedAt)}
+            </time>
+          )}
+        </section>
+      )}
+
+      {canVoid && (
+        <section className="invoice-danger-zone">
+          <header className="invoice-danger-zone__header">
+            <h2>Void invoice</h2>
+
+            <p>
+              Permanently cancel this invoice without deleting its original
+              billing or audit records.
+            </p>
+          </header>
+
+          <AdminForm
+            key={`${invoice.id}:${invoice.version}`}
+            action={voidInvoice.bind(null, slug, {
+              id: invoice.id,
+              version: invoice.version,
+            })}
+            submitLabel="Void invoice permanently"
+            variant="danger"
+          >
+            <div className="form-field">
+              <label htmlFor="void-reason" className="form-field__label">
+                Reason for cancellation
+              </label>
+
+              <textarea
+                id="void-reason"
+                name="reason"
+                className="form-field__textarea"
+                rows={3}
+                minLength={5}
+                maxLength={500}
+                required
+              />
+            </div>
+          </AdminForm>
+        </section>
+      )}
 
       <article className="invoice-document">
         <header className="invoice-document__header">
@@ -225,7 +286,11 @@ export default async function InvoiceDetailsPage({
 
             <div className="invoice-document__balance">
               <dt>Balance due</dt>
-              <dd>{money(balanceMinor)}</dd>
+              <dd>
+                {invoice.status === "DRAFT" || invoice.status === "VOID"
+                  ? "—"
+                  : money(balanceMinor)}
+              </dd>
             </div>
           </dl>
         </section>
