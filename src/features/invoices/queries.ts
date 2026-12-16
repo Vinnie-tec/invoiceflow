@@ -10,15 +10,8 @@ import { requireWorkspace } from "@/features/organizations/queries";
 
 const PAGE_SIZE = 20;
 
-export async function getInvoices(
-  slug: string,
-  search: string,
-  page: number,
-) {
-  const workspace = await requireWorkspace(
-    slug,
-    "invoices:view",
-  );
+export async function getInvoices(slug: string, search: string, page: number) {
+  const workspace = await requireWorkspace(slug, "invoices:view");
 
   const term = search
     .trim()
@@ -55,9 +48,7 @@ export async function getInvoices(
   };
 
   const requestedPage =
-    Number.isSafeInteger(page) && page > 0
-      ? Math.min(page, 10000)
-      : 1;
+    Number.isSafeInteger(page) && page > 0 ? Math.min(page, 10000) : 1;
 
   const result = await prisma.$transaction(
     async (tx) => {
@@ -68,10 +59,7 @@ export async function getInvoices(
         Math.min(10000, Math.ceil(total / PAGE_SIZE)),
       );
 
-      const currentPage = Math.min(
-        requestedPage,
-        totalPages,
-      );
+      const currentPage = Math.min(requestedPage, totalPages);
 
       const invoices = await tx.invoice.findMany({
         where,
@@ -88,10 +76,7 @@ export async function getInvoices(
           dueDate: true,
         },
 
-        orderBy: [
-          { createdAt: "desc" },
-          { id: "desc" },
-        ],
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
 
         skip: (currentPage - 1) * PAGE_SIZE,
         take: PAGE_SIZE,
@@ -113,14 +98,8 @@ export async function getInvoices(
   };
 }
 
-export async function getInvoice(
-  slug: string,
-  invoiceId: string,
-) {
-  const workspace = await requireWorkspace(
-    slug,
-    "invoices:view",
-  );
+export async function getInvoice(slug: string, invoiceId: string) {
+  const workspace = await requireWorkspace(slug, "invoices:view");
 
   const validated = z.uuid().safeParse(invoiceId);
 
@@ -142,6 +121,22 @@ export async function getInvoice(
           position: "asc",
         },
       },
+
+      emailDeliveries: {
+        select: {
+          id: true,
+          kind: true,
+          status: true,
+          createdAt: true,
+          acceptedAt: true,
+          attempts: true,
+          lastError: true,
+        },
+
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+
+        take: 20,
+      },
     },
   });
 
@@ -153,10 +148,7 @@ export async function getInvoice(
 }
 
 export async function getInvoiceClients(slug: string) {
-  const workspace = await requireWorkspace(
-    slug,
-    "clients:view",
-  );
+  const workspace = await requireWorkspace(slug, "clients:view");
 
   return prisma.client.findMany({
     where: {
@@ -171,9 +163,6 @@ export async function getInvoiceClients(slug: string) {
       companyName: true,
     },
 
-    orderBy: [
-      { name: "asc" },
-      { id: "asc" },
-    ],
+    orderBy: [{ name: "asc" }, { id: "asc" }],
   });
 }

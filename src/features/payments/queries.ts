@@ -6,10 +6,9 @@ import { prisma } from "@/lib/prisma";
 import { requireWorkspace } from "@/features/organizations/queries";
 
 import {
-  hashPaymentToken,
   isValidPaymentToken,
 } from "./tokens";
-
+import { publicInvoiceTokenWhere } from "./public-access";
 import { PAYSTACK_MIN_NGN_MINOR } from "./providers/paystack";
 
 export async function getPublicInvoice(token: string) {
@@ -19,11 +18,7 @@ export async function getPublicInvoice(token: string) {
 
   const invoice = await prisma.invoice.findFirst({
     where: {
-      paymentTokenHash: hashPaymentToken(token),
-
-      paymentTokenExpiresAt: {
-        gt: new Date(),
-      },
+     ...publicInvoiceTokenWhere(token),
 
       status: {
         in: ["ISSUED", "PARTIALLY_PAID", "PAID"],

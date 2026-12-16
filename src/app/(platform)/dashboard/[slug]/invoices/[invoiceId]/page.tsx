@@ -14,6 +14,8 @@ import { formatMoney, minorToMajor } from "@/features/invoices/money";
 
 import { IssueInvoiceButton } from "@/features/invoices/components/issue-invoice-button";
 
+import { InvoiceEmailControls } from "@/features/emails/components/invoice-email-controls";
+
 export const metadata: Metadata = {
   title: "Invoice details",
 };
@@ -35,6 +37,10 @@ export default async function InvoiceDetailsPage({
   const canEdit = isDraft && hasPermission(workspace.role, "invoices:update");
 
   const canIssue = isDraft && hasPermission(workspace.role, "invoices:send");
+
+  const canEmail =
+    (invoice.status === "ISSUED" || invoice.status === "PARTIALLY_PAID") &&
+    hasPermission(workspace.role, "invoices:send");
 
   const canSharePayment =
     (invoice.status === "ISSUED" || invoice.status === "PARTIALLY_PAID") &&
@@ -85,17 +91,17 @@ export default async function InvoiceDetailsPage({
       />
 
       {!isDraft && invoice.number && (
-  <div className="invoice-download">
-    <a
-      href={`${basePath}/${invoice.id}/pdf`}
-      className="button button--secondary invoice-download__button"
-      download
-    >
-      <Download size={18} aria-hidden="true" />
-      Download PDF
-    </a>
-  </div>
-)}
+        <div className="invoice-download">
+          <a
+            href={`${basePath}/${invoice.id}/pdf`}
+            className="button button--secondary invoice-download__button"
+            download
+          >
+            <Download size={18} aria-hidden="true" />
+            Download PDF
+          </a>
+        </div>
+      )}
 
       <div className="invoice-details__status">
         <span className={`status-badge status-badge--${status}`}>
@@ -258,6 +264,75 @@ export default async function InvoiceDetailsPage({
           }}
           hasExistingLink={Boolean(invoice.paymentTokenHash)}
         />
+      )}
+
+      {canEmail && invoice.number && (
+        <InvoiceEmailControls
+          slug={slug}
+          target={{
+            id: invoice.id,
+            version: invoice.version,
+          }}
+          recipient={invoice.clientEmail}
+          invoiceNumber={invoice.number}
+          remindersEnabled={invoice.remindersEnabled}
+        />
+      )}
+
+      {invoice.emailDeliveries.length > 0 && (
+        <section className="email-history">
+          <header className="email-history__header">
+            <h2 className="email-history__title">Email activity</h2>
+
+            <p className="email-history__description">
+              Track invoice emails and automated reminders. Showing up to 20
+              recent records.
+            </p>
+          </header>
+
+          <div className="email-history__list">
+            {invoice.emailDeliveries.map((delivery) => (
+              <article key={delivery.id} className="email-history__item">
+                <div className="email-history__details">
+                  <h3 className="email-history__name">
+                    {delivery.kind === "INVOICE"
+                      ? "Invoice email"
+                      : "Payment reminder"}
+                  </h3>
+
+                  <p className="email-history__date">
+                    {new Intl.DateTimeFormat("en-GB", {
+                      dateStyle: "medium",
+                      timeStyle: "short",
+                      timeZone: "UTC",
+                    }).format(delivery.acceptedAt ?? delivery.createdAt)}
+                    {" UTC"}
+                  </p>
+
+                  <span className="email-history__attempts">
+                    Attempts: {delivery.attempts}
+                  </span>
+
+                  {delivery.status === "REVIEW" && (
+                    <p className="email-history__warning">
+                      Delivery requires investigation.
+                    </p>
+                  )}
+                </div>
+
+                <span
+                  className={`status-badge status-badge--${delivery.status.toLowerCase()}`}
+                >
+                  {delivery.status === "ACCEPTED"
+                    ? "Provider accepted"
+                    : delivery.status === "REVIEW"
+                      ? "Needs review"
+                      : delivery.status}
+                </span>
+              </article>
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );

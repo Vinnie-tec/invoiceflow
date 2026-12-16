@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { runSerializable } from "@/lib/db/serializable";
 
 import { requireWorkspace } from "@/features/organizations/queries";
-
+import { publicInvoiceTokenWhere } from "./public-access";
 import { invoiceTargetSchema } from "@/features/invoices/schemas";
 import { parseMinorUnits } from "@/features/invoices/money";
 
@@ -183,11 +183,7 @@ export async function initializeCheckout(
     paymentContext = await runSerializable(async (tx) => {
       const invoice = await tx.invoice.findFirst({
         where: {
-          paymentTokenHash: hashPaymentToken(token),
-
-          paymentTokenExpiresAt: {
-            gt: new Date(),
-          },
+         ...publicInvoiceTokenWhere(token),
 
           status: {
             in: ["ISSUED", "PARTIALLY_PAID"],
