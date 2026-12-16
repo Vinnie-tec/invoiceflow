@@ -62,3 +62,8 @@ export type Payment = Prisma.PaymentModel
  * 
  */
 export type WebhookEvent = Prisma.WebhookEventModel
+/**
+ * Model EmailDelivery
+ * 
+ */
+export type EmailDelivery = Prisma.EmailDeliveryModel

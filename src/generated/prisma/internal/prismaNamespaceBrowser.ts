@@ -59,7 +59,8 @@ export const ModelName = {
   Invoice: 'Invoice',
   InvoiceItem: 'InvoiceItem',
   Payment: 'Payment',
-  WebhookEvent: 'WebhookEvent'
+  WebhookEvent: 'WebhookEvent',
+  EmailDelivery: 'EmailDelivery'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -169,6 +170,7 @@ export const InvoiceScalarFieldEnum = {
   clientCompanyName: 'clientCompanyName',
   clientBillingAddress: 'clientBillingAddress',
   clientTaxId: 'clientTaxId',
+  remindersEnabled: 'remindersEnabled',
   subtotalMinor: 'subtotalMinor',
   discountMinor: 'discountMinor',
   taxRateBps: 'taxRateBps',
@@ -241,6 +243,35 @@ export const WebhookEventScalarFieldEnum = {
 } as const
 
 export type WebhookEventScalarFieldEnum = (typeof WebhookEventScalarFieldEnum)[keyof typeof WebhookEventScalarFieldEnum]
+
+
+export const EmailDeliveryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  kind: 'kind',
+  status: 'status',
+  dedupeKey: 'dedupeKey',
+  recipient: 'recipient',
+  fromAddress: 'fromAddress',
+  subject: 'subject',
+  bodyText: 'bodyText',
+  bodyHtml: 'bodyHtml',
+  attachment: 'attachment',
+  paymentTokenHash: 'paymentTokenHash',
+  paymentTokenExpiresAt: 'paymentTokenExpiresAt',
+  linkOrigin: 'linkOrigin',
+  providerId: 'providerId',
+  attempts: 'attempts',
+  firstAttemptAt: 'firstAttemptAt',
+  nextAttemptAt: 'nextAttemptAt',
+  acceptedAt: 'acceptedAt',
+  lastError: 'lastError',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EmailDeliveryScalarFieldEnum = (typeof EmailDeliveryScalarFieldEnum)[keyof typeof EmailDeliveryScalarFieldEnum]
 
 
 export const SortOrder = {

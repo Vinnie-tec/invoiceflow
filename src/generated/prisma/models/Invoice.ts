@@ -59,6 +59,7 @@ export type InvoiceMinAggregateOutputType = {
   clientCompanyName: string | null
   clientBillingAddress: string | null
   clientTaxId: string | null
+  remindersEnabled: boolean | null
   subtotalMinor: bigint | null
   discountMinor: bigint | null
   taxRateBps: number | null
@@ -88,6 +89,7 @@ export type InvoiceMaxAggregateOutputType = {
   clientCompanyName: string | null
   clientBillingAddress: string | null
   clientTaxId: string | null
+  remindersEnabled: boolean | null
   subtotalMinor: bigint | null
   discountMinor: bigint | null
   taxRateBps: number | null
@@ -117,6 +119,7 @@ export type InvoiceCountAggregateOutputType = {
   clientCompanyName: number
   clientBillingAddress: number
   clientTaxId: number
+  remindersEnabled: number
   subtotalMinor: number
   discountMinor: number
   taxRateBps: number
@@ -168,6 +171,7 @@ export type InvoiceMinAggregateInputType = {
   clientCompanyName?: true
   clientBillingAddress?: true
   clientTaxId?: true
+  remindersEnabled?: true
   subtotalMinor?: true
   discountMinor?: true
   taxRateBps?: true
@@ -197,6 +201,7 @@ export type InvoiceMaxAggregateInputType = {
   clientCompanyName?: true
   clientBillingAddress?: true
   clientTaxId?: true
+  remindersEnabled?: true
   subtotalMinor?: true
   discountMinor?: true
   taxRateBps?: true
@@ -226,6 +231,7 @@ export type InvoiceCountAggregateInputType = {
   clientCompanyName?: true
   clientBillingAddress?: true
   clientTaxId?: true
+  remindersEnabled?: true
   subtotalMinor?: true
   discountMinor?: true
   taxRateBps?: true
@@ -342,6 +348,7 @@ export type InvoiceGroupByOutputType = {
   clientCompanyName: string | null
   clientBillingAddress: string | null
   clientTaxId: string | null
+  remindersEnabled: boolean
   subtotalMinor: bigint
   discountMinor: bigint
   taxRateBps: number
@@ -394,6 +401,7 @@ export type InvoiceWhereInput = {
   clientCompanyName?: Prisma.StringNullableFilter<"Invoice"> | string | null
   clientBillingAddress?: Prisma.StringNullableFilter<"Invoice"> | string | null
   clientTaxId?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  remindersEnabled?: Prisma.BoolFilter<"Invoice"> | boolean
   subtotalMinor?: Prisma.BigIntFilter<"Invoice"> | bigint | number
   discountMinor?: Prisma.BigIntFilter<"Invoice"> | bigint | number
   taxRateBps?: Prisma.IntFilter<"Invoice"> | number
@@ -408,6 +416,7 @@ export type InvoiceWhereInput = {
   version?: Prisma.IntFilter<"Invoice"> | number
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
+  emailDeliveries?: Prisma.EmailDeliveryListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
@@ -427,6 +436,7 @@ export type InvoiceOrderByWithRelationInput = {
   clientCompanyName?: Prisma.SortOrderInput | Prisma.SortOrder
   clientBillingAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   clientTaxId?: Prisma.SortOrderInput | Prisma.SortOrder
+  remindersEnabled?: Prisma.SortOrder
   subtotalMinor?: Prisma.SortOrder
   discountMinor?: Prisma.SortOrder
   taxRateBps?: Prisma.SortOrder
@@ -441,6 +451,7 @@ export type InvoiceOrderByWithRelationInput = {
   version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  emailDeliveries?: Prisma.EmailDeliveryOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
   organization?: Prisma.OrganizationOrderByWithRelationInput
   client?: Prisma.ClientOrderByWithRelationInput
@@ -466,6 +477,7 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   clientCompanyName?: Prisma.StringNullableFilter<"Invoice"> | string | null
   clientBillingAddress?: Prisma.StringNullableFilter<"Invoice"> | string | null
   clientTaxId?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  remindersEnabled?: Prisma.BoolFilter<"Invoice"> | boolean
   subtotalMinor?: Prisma.BigIntFilter<"Invoice"> | bigint | number
   discountMinor?: Prisma.BigIntFilter<"Invoice"> | bigint | number
   taxRateBps?: Prisma.IntFilter<"Invoice"> | number
@@ -479,6 +491,7 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   version?: Prisma.IntFilter<"Invoice"> | number
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
+  emailDeliveries?: Prisma.EmailDeliveryListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
@@ -498,6 +511,7 @@ export type InvoiceOrderByWithAggregationInput = {
   clientCompanyName?: Prisma.SortOrderInput | Prisma.SortOrder
   clientBillingAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   clientTaxId?: Prisma.SortOrderInput | Prisma.SortOrder
+  remindersEnabled?: Prisma.SortOrder
   subtotalMinor?: Prisma.SortOrder
   discountMinor?: Prisma.SortOrder
   taxRateBps?: Prisma.SortOrder
@@ -535,6 +549,7 @@ export type InvoiceScalarWhereWithAggregatesInput = {
   clientCompanyName?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   clientBillingAddress?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   clientTaxId?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
+  remindersEnabled?: Prisma.BoolWithAggregatesFilter<"Invoice"> | boolean
   subtotalMinor?: Prisma.BigIntWithAggregatesFilter<"Invoice"> | bigint | number
   discountMinor?: Prisma.BigIntWithAggregatesFilter<"Invoice"> | bigint | number
   taxRateBps?: Prisma.IntWithAggregatesFilter<"Invoice"> | number
@@ -562,6 +577,7 @@ export type InvoiceCreateInput = {
   clientCompanyName?: string | null
   clientBillingAddress?: string | null
   clientTaxId?: string | null
+  remindersEnabled?: boolean
   subtotalMinor?: bigint | number
   discountMinor?: bigint | number
   taxRateBps?: number
@@ -576,6 +592,7 @@ export type InvoiceCreateInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailDeliveries?: Prisma.EmailDeliveryCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentCreateNestedManyWithoutInvoiceInput
   organization: Prisma.OrganizationCreateNestedOneWithoutInvoicesInput
   client: Prisma.ClientCreateNestedOneWithoutInvoicesInput
@@ -595,6 +612,7 @@ export type InvoiceUncheckedCreateInput = {
   clientCompanyName?: string | null
   clientBillingAddress?: string | null
   clientTaxId?: string | null
+  remindersEnabled?: boolean
   subtotalMinor?: bigint | number
   discountMinor?: bigint | number
   taxRateBps?: number
@@ -609,6 +627,7 @@ export type InvoiceUncheckedCreateInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailDeliveries?: Prisma.EmailDeliveryUncheckedCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutInvoiceInput
   items?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
 }
@@ -624,6 +643,7 @@ export type InvoiceUpdateInput = {
   clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -638,6 +658,7 @@ export type InvoiceUpdateInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailDeliveries?: Prisma.EmailDeliveryUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutInvoiceNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutInvoicesNestedInput
   client?: Prisma.ClientUpdateOneRequiredWithoutInvoicesNestedInput
@@ -657,6 +678,7 @@ export type InvoiceUncheckedUpdateInput = {
   clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -671,6 +693,7 @@ export type InvoiceUncheckedUpdateInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailDeliveries?: Prisma.EmailDeliveryUncheckedUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutInvoiceNestedInput
   items?: Prisma.InvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
 }
@@ -688,6 +711,7 @@ export type InvoiceCreateManyInput = {
   clientCompanyName?: string | null
   clientBillingAddress?: string | null
   clientTaxId?: string | null
+  remindersEnabled?: boolean
   subtotalMinor?: bigint | number
   discountMinor?: bigint | number
   taxRateBps?: number
@@ -715,6 +739,7 @@ export type InvoiceUpdateManyMutationInput = {
   clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -744,6 +769,7 @@ export type InvoiceUncheckedUpdateManyInput = {
   clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -793,6 +819,7 @@ export type InvoiceCountOrderByAggregateInput = {
   clientCompanyName?: Prisma.SortOrder
   clientBillingAddress?: Prisma.SortOrder
   clientTaxId?: Prisma.SortOrder
+  remindersEnabled?: Prisma.SortOrder
   subtotalMinor?: Prisma.SortOrder
   discountMinor?: Prisma.SortOrder
   taxRateBps?: Prisma.SortOrder
@@ -832,6 +859,7 @@ export type InvoiceMaxOrderByAggregateInput = {
   clientCompanyName?: Prisma.SortOrder
   clientBillingAddress?: Prisma.SortOrder
   clientTaxId?: Prisma.SortOrder
+  remindersEnabled?: Prisma.SortOrder
   subtotalMinor?: Prisma.SortOrder
   discountMinor?: Prisma.SortOrder
   taxRateBps?: Prisma.SortOrder
@@ -861,6 +889,7 @@ export type InvoiceMinOrderByAggregateInput = {
   clientCompanyName?: Prisma.SortOrder
   clientBillingAddress?: Prisma.SortOrder
   clientTaxId?: Prisma.SortOrder
+  remindersEnabled?: Prisma.SortOrder
   subtotalMinor?: Prisma.SortOrder
   discountMinor?: Prisma.SortOrder
   taxRateBps?: Prisma.SortOrder
@@ -980,6 +1009,10 @@ export type EnumInvoiceStatusFieldUpdateOperationsInput = {
   set?: $Enums.InvoiceStatus
 }
 
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
 export type BigIntFieldUpdateOperationsInput = {
   set?: bigint | number
   increment?: bigint | number
@@ -1016,6 +1049,20 @@ export type InvoiceUpdateOneRequiredWithoutPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InvoiceUpdateToOneWithWhereWithoutPaymentsInput, Prisma.InvoiceUpdateWithoutPaymentsInput>, Prisma.InvoiceUncheckedUpdateWithoutPaymentsInput>
 }
 
+export type InvoiceCreateNestedOneWithoutEmailDeliveriesInput = {
+  create?: Prisma.XOR<Prisma.InvoiceCreateWithoutEmailDeliveriesInput, Prisma.InvoiceUncheckedCreateWithoutEmailDeliveriesInput>
+  connectOrCreate?: Prisma.InvoiceCreateOrConnectWithoutEmailDeliveriesInput
+  connect?: Prisma.InvoiceWhereUniqueInput
+}
+
+export type InvoiceUpdateOneRequiredWithoutEmailDeliveriesNestedInput = {
+  create?: Prisma.XOR<Prisma.InvoiceCreateWithoutEmailDeliveriesInput, Prisma.InvoiceUncheckedCreateWithoutEmailDeliveriesInput>
+  connectOrCreate?: Prisma.InvoiceCreateOrConnectWithoutEmailDeliveriesInput
+  upsert?: Prisma.InvoiceUpsertWithoutEmailDeliveriesInput
+  connect?: Prisma.InvoiceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InvoiceUpdateToOneWithWhereWithoutEmailDeliveriesInput, Prisma.InvoiceUpdateWithoutEmailDeliveriesInput>, Prisma.InvoiceUncheckedUpdateWithoutEmailDeliveriesInput>
+}
+
 export type InvoiceCreateWithoutOrganizationInput = {
   id?: string
   number?: string | null
@@ -1027,6 +1074,7 @@ export type InvoiceCreateWithoutOrganizationInput = {
   clientCompanyName?: string | null
   clientBillingAddress?: string | null
   clientTaxId?: string | null
+  remindersEnabled?: boolean
   subtotalMinor?: bigint | number
   discountMinor?: bigint | number
   taxRateBps?: number
@@ -1041,6 +1089,7 @@ export type InvoiceCreateWithoutOrganizationInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailDeliveries?: Prisma.EmailDeliveryCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentCreateNestedManyWithoutInvoiceInput
   client: Prisma.ClientCreateNestedOneWithoutInvoicesInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
@@ -1058,6 +1107,7 @@ export type InvoiceUncheckedCreateWithoutOrganizationInput = {
   clientCompanyName?: string | null
   clientBillingAddress?: string | null
   clientTaxId?: string | null
+  remindersEnabled?: boolean
   subtotalMinor?: bigint | number
   discountMinor?: bigint | number
   taxRateBps?: number
@@ -1072,6 +1122,7 @@ export type InvoiceUncheckedCreateWithoutOrganizationInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailDeliveries?: Prisma.EmailDeliveryUncheckedCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutInvoiceInput
   items?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
 }
@@ -1118,6 +1169,7 @@ export type InvoiceScalarWhereInput = {
   clientCompanyName?: Prisma.StringNullableFilter<"Invoice"> | string | null
   clientBillingAddress?: Prisma.StringNullableFilter<"Invoice"> | string | null
   clientTaxId?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  remindersEnabled?: Prisma.BoolFilter<"Invoice"> | boolean
   subtotalMinor?: Prisma.BigIntFilter<"Invoice"> | bigint | number
   discountMinor?: Prisma.BigIntFilter<"Invoice"> | bigint | number
   taxRateBps?: Prisma.IntFilter<"Invoice"> | number
@@ -1145,6 +1197,7 @@ export type InvoiceCreateWithoutClientInput = {
   clientCompanyName?: string | null
   clientBillingAddress?: string | null
   clientTaxId?: string | null
+  remindersEnabled?: boolean
   subtotalMinor?: bigint | number
   discountMinor?: bigint | number
   taxRateBps?: number
@@ -1159,6 +1212,7 @@ export type InvoiceCreateWithoutClientInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailDeliveries?: Prisma.EmailDeliveryCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentCreateNestedManyWithoutInvoiceInput
   organization: Prisma.OrganizationCreateNestedOneWithoutInvoicesInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
@@ -1175,6 +1229,7 @@ export type InvoiceUncheckedCreateWithoutClientInput = {
   clientCompanyName?: string | null
   clientBillingAddress?: string | null
   clientTaxId?: string | null
+  remindersEnabled?: boolean
   subtotalMinor?: bigint | number
   discountMinor?: bigint | number
   taxRateBps?: number
@@ -1189,6 +1244,7 @@ export type InvoiceUncheckedCreateWithoutClientInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailDeliveries?: Prisma.EmailDeliveryUncheckedCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutInvoiceInput
   items?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
 }
@@ -1230,6 +1286,7 @@ export type InvoiceCreateWithoutItemsInput = {
   clientCompanyName?: string | null
   clientBillingAddress?: string | null
   clientTaxId?: string | null
+  remindersEnabled?: boolean
   subtotalMinor?: bigint | number
   discountMinor?: bigint | number
   taxRateBps?: number
@@ -1244,6 +1301,7 @@ export type InvoiceCreateWithoutItemsInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailDeliveries?: Prisma.EmailDeliveryCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentCreateNestedManyWithoutInvoiceInput
   organization: Prisma.OrganizationCreateNestedOneWithoutInvoicesInput
   client: Prisma.ClientCreateNestedOneWithoutInvoicesInput
@@ -1262,6 +1320,7 @@ export type InvoiceUncheckedCreateWithoutItemsInput = {
   clientCompanyName?: string | null
   clientBillingAddress?: string | null
   clientTaxId?: string | null
+  remindersEnabled?: boolean
   subtotalMinor?: bigint | number
   discountMinor?: bigint | number
   taxRateBps?: number
@@ -1276,6 +1335,7 @@ export type InvoiceUncheckedCreateWithoutItemsInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailDeliveries?: Prisma.EmailDeliveryUncheckedCreateNestedManyWithoutInvoiceInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
@@ -1306,6 +1366,7 @@ export type InvoiceUpdateWithoutItemsInput = {
   clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1320,6 +1381,7 @@ export type InvoiceUpdateWithoutItemsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailDeliveries?: Prisma.EmailDeliveryUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutInvoiceNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutInvoicesNestedInput
   client?: Prisma.ClientUpdateOneRequiredWithoutInvoicesNestedInput
@@ -1338,6 +1400,7 @@ export type InvoiceUncheckedUpdateWithoutItemsInput = {
   clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1352,6 +1415,7 @@ export type InvoiceUncheckedUpdateWithoutItemsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailDeliveries?: Prisma.EmailDeliveryUncheckedUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
@@ -1366,6 +1430,7 @@ export type InvoiceCreateWithoutPaymentsInput = {
   clientCompanyName?: string | null
   clientBillingAddress?: string | null
   clientTaxId?: string | null
+  remindersEnabled?: boolean
   subtotalMinor?: bigint | number
   discountMinor?: bigint | number
   taxRateBps?: number
@@ -1380,6 +1445,7 @@ export type InvoiceCreateWithoutPaymentsInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailDeliveries?: Prisma.EmailDeliveryCreateNestedManyWithoutInvoiceInput
   organization: Prisma.OrganizationCreateNestedOneWithoutInvoicesInput
   client: Prisma.ClientCreateNestedOneWithoutInvoicesInput
   items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
@@ -1398,6 +1464,7 @@ export type InvoiceUncheckedCreateWithoutPaymentsInput = {
   clientCompanyName?: string | null
   clientBillingAddress?: string | null
   clientTaxId?: string | null
+  remindersEnabled?: boolean
   subtotalMinor?: bigint | number
   discountMinor?: bigint | number
   taxRateBps?: number
@@ -1412,6 +1479,7 @@ export type InvoiceUncheckedCreateWithoutPaymentsInput = {
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  emailDeliveries?: Prisma.EmailDeliveryUncheckedCreateNestedManyWithoutInvoiceInput
   items?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
@@ -1442,6 +1510,7 @@ export type InvoiceUpdateWithoutPaymentsInput = {
   clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1456,6 +1525,7 @@ export type InvoiceUpdateWithoutPaymentsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailDeliveries?: Prisma.EmailDeliveryUpdateManyWithoutInvoiceNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutInvoicesNestedInput
   client?: Prisma.ClientUpdateOneRequiredWithoutInvoicesNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
@@ -1474,6 +1544,7 @@ export type InvoiceUncheckedUpdateWithoutPaymentsInput = {
   clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1488,6 +1559,151 @@ export type InvoiceUncheckedUpdateWithoutPaymentsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailDeliveries?: Prisma.EmailDeliveryUncheckedUpdateManyWithoutInvoiceNestedInput
+  items?: Prisma.InvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
+}
+
+export type InvoiceCreateWithoutEmailDeliveriesInput = {
+  id?: string
+  number?: string | null
+  status?: $Enums.InvoiceStatus
+  currency: string
+  sellerName: string
+  clientName: string
+  clientEmail: string
+  clientCompanyName?: string | null
+  clientBillingAddress?: string | null
+  clientTaxId?: string | null
+  remindersEnabled?: boolean
+  subtotalMinor?: bigint | number
+  discountMinor?: bigint | number
+  taxRateBps?: number
+  taxMinor?: bigint | number
+  totalMinor?: bigint | number
+  paidMinor?: bigint | number
+  dueDate: Date | string
+  issuedAt?: Date | string | null
+  notes?: string | null
+  paymentTokenHash?: string | null
+  paymentTokenExpiresAt?: Date | string | null
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  payments?: Prisma.PaymentCreateNestedManyWithoutInvoiceInput
+  organization: Prisma.OrganizationCreateNestedOneWithoutInvoicesInput
+  client: Prisma.ClientCreateNestedOneWithoutInvoicesInput
+  items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
+}
+
+export type InvoiceUncheckedCreateWithoutEmailDeliveriesInput = {
+  id?: string
+  organizationId: string
+  clientId: string
+  number?: string | null
+  status?: $Enums.InvoiceStatus
+  currency: string
+  sellerName: string
+  clientName: string
+  clientEmail: string
+  clientCompanyName?: string | null
+  clientBillingAddress?: string | null
+  clientTaxId?: string | null
+  remindersEnabled?: boolean
+  subtotalMinor?: bigint | number
+  discountMinor?: bigint | number
+  taxRateBps?: number
+  taxMinor?: bigint | number
+  totalMinor?: bigint | number
+  paidMinor?: bigint | number
+  dueDate: Date | string
+  issuedAt?: Date | string | null
+  notes?: string | null
+  paymentTokenHash?: string | null
+  paymentTokenExpiresAt?: Date | string | null
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutInvoiceInput
+  items?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
+}
+
+export type InvoiceCreateOrConnectWithoutEmailDeliveriesInput = {
+  where: Prisma.InvoiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.InvoiceCreateWithoutEmailDeliveriesInput, Prisma.InvoiceUncheckedCreateWithoutEmailDeliveriesInput>
+}
+
+export type InvoiceUpsertWithoutEmailDeliveriesInput = {
+  update: Prisma.XOR<Prisma.InvoiceUpdateWithoutEmailDeliveriesInput, Prisma.InvoiceUncheckedUpdateWithoutEmailDeliveriesInput>
+  create: Prisma.XOR<Prisma.InvoiceCreateWithoutEmailDeliveriesInput, Prisma.InvoiceUncheckedCreateWithoutEmailDeliveriesInput>
+  where?: Prisma.InvoiceWhereInput
+}
+
+export type InvoiceUpdateToOneWithWhereWithoutEmailDeliveriesInput = {
+  where?: Prisma.InvoiceWhereInput
+  data: Prisma.XOR<Prisma.InvoiceUpdateWithoutEmailDeliveriesInput, Prisma.InvoiceUncheckedUpdateWithoutEmailDeliveriesInput>
+}
+
+export type InvoiceUpdateWithoutEmailDeliveriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  sellerName?: Prisma.StringFieldUpdateOperationsInput | string
+  clientName?: Prisma.StringFieldUpdateOperationsInput | string
+  clientEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
+  taxMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  totalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  paidMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUpdateManyWithoutInvoiceNestedInput
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutInvoicesNestedInput
+  client?: Prisma.ClientUpdateOneRequiredWithoutInvoicesNestedInput
+  items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
+}
+
+export type InvoiceUncheckedUpdateWithoutEmailDeliveriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  sellerName?: Prisma.StringFieldUpdateOperationsInput | string
+  clientName?: Prisma.StringFieldUpdateOperationsInput | string
+  clientEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
+  taxMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  totalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  paidMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentTokenExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutInvoiceNestedInput
   items?: Prisma.InvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
@@ -1503,6 +1719,7 @@ export type InvoiceCreateManyOrganizationInput = {
   clientCompanyName?: string | null
   clientBillingAddress?: string | null
   clientTaxId?: string | null
+  remindersEnabled?: boolean
   subtotalMinor?: bigint | number
   discountMinor?: bigint | number
   taxRateBps?: number
@@ -1530,6 +1747,7 @@ export type InvoiceUpdateWithoutOrganizationInput = {
   clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1544,6 +1762,7 @@ export type InvoiceUpdateWithoutOrganizationInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailDeliveries?: Prisma.EmailDeliveryUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutInvoiceNestedInput
   client?: Prisma.ClientUpdateOneRequiredWithoutInvoicesNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
@@ -1561,6 +1780,7 @@ export type InvoiceUncheckedUpdateWithoutOrganizationInput = {
   clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1575,6 +1795,7 @@ export type InvoiceUncheckedUpdateWithoutOrganizationInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailDeliveries?: Prisma.EmailDeliveryUncheckedUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutInvoiceNestedInput
   items?: Prisma.InvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
 }
@@ -1591,6 +1812,7 @@ export type InvoiceUncheckedUpdateManyWithoutOrganizationInput = {
   clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1618,6 +1840,7 @@ export type InvoiceCreateManyClientInput = {
   clientCompanyName?: string | null
   clientBillingAddress?: string | null
   clientTaxId?: string | null
+  remindersEnabled?: boolean
   subtotalMinor?: bigint | number
   discountMinor?: bigint | number
   taxRateBps?: number
@@ -1645,6 +1868,7 @@ export type InvoiceUpdateWithoutClientInput = {
   clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1659,6 +1883,7 @@ export type InvoiceUpdateWithoutClientInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailDeliveries?: Prisma.EmailDeliveryUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutInvoiceNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutInvoicesNestedInput
   items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
@@ -1675,6 +1900,7 @@ export type InvoiceUncheckedUpdateWithoutClientInput = {
   clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1689,6 +1915,7 @@ export type InvoiceUncheckedUpdateWithoutClientInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailDeliveries?: Prisma.EmailDeliveryUncheckedUpdateManyWithoutInvoiceNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutInvoiceNestedInput
   items?: Prisma.InvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
 }
@@ -1704,6 +1931,7 @@ export type InvoiceUncheckedUpdateManyWithoutClientInput = {
   clientCompanyName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientBillingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientTaxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotalMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   discountMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   taxRateBps?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1726,11 +1954,13 @@ export type InvoiceUncheckedUpdateManyWithoutClientInput = {
  */
 
 export type InvoiceCountOutputType = {
+  emailDeliveries: number
   payments: number
   items: number
 }
 
 export type InvoiceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  emailDeliveries?: boolean | InvoiceCountOutputTypeCountEmailDeliveriesArgs
   payments?: boolean | InvoiceCountOutputTypeCountPaymentsArgs
   items?: boolean | InvoiceCountOutputTypeCountItemsArgs
 }
@@ -1743,6 +1973,13 @@ export type InvoiceCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
    * Select specific fields to fetch from the InvoiceCountOutputType
    */
   select?: Prisma.InvoiceCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * InvoiceCountOutputType without action
+ */
+export type InvoiceCountOutputTypeCountEmailDeliveriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EmailDeliveryWhereInput
 }
 
 /**
@@ -1773,6 +2010,7 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   clientCompanyName?: boolean
   clientBillingAddress?: boolean
   clientTaxId?: boolean
+  remindersEnabled?: boolean
   subtotalMinor?: boolean
   discountMinor?: boolean
   taxRateBps?: boolean
@@ -1787,6 +2025,7 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   version?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  emailDeliveries?: boolean | Prisma.Invoice$emailDeliveriesArgs<ExtArgs>
   payments?: boolean | Prisma.Invoice$paymentsArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
@@ -1807,6 +2046,7 @@ export type InvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   clientCompanyName?: boolean
   clientBillingAddress?: boolean
   clientTaxId?: boolean
+  remindersEnabled?: boolean
   subtotalMinor?: boolean
   discountMinor?: boolean
   taxRateBps?: boolean
@@ -1838,6 +2078,7 @@ export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   clientCompanyName?: boolean
   clientBillingAddress?: boolean
   clientTaxId?: boolean
+  remindersEnabled?: boolean
   subtotalMinor?: boolean
   discountMinor?: boolean
   taxRateBps?: boolean
@@ -1869,6 +2110,7 @@ export type InvoiceSelectScalar = {
   clientCompanyName?: boolean
   clientBillingAddress?: boolean
   clientTaxId?: boolean
+  remindersEnabled?: boolean
   subtotalMinor?: boolean
   discountMinor?: boolean
   taxRateBps?: boolean
@@ -1885,8 +2127,9 @@ export type InvoiceSelectScalar = {
   updatedAt?: boolean
 }
 
-export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "clientId" | "number" | "status" | "currency" | "sellerName" | "clientName" | "clientEmail" | "clientCompanyName" | "clientBillingAddress" | "clientTaxId" | "subtotalMinor" | "discountMinor" | "taxRateBps" | "taxMinor" | "totalMinor" | "paidMinor" | "dueDate" | "issuedAt" | "notes" | "paymentTokenHash" | "paymentTokenExpiresAt" | "version" | "createdAt" | "updatedAt", ExtArgs["result"]["invoice"]>
+export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "clientId" | "number" | "status" | "currency" | "sellerName" | "clientName" | "clientEmail" | "clientCompanyName" | "clientBillingAddress" | "clientTaxId" | "remindersEnabled" | "subtotalMinor" | "discountMinor" | "taxRateBps" | "taxMinor" | "totalMinor" | "paidMinor" | "dueDate" | "issuedAt" | "notes" | "paymentTokenHash" | "paymentTokenExpiresAt" | "version" | "createdAt" | "updatedAt", ExtArgs["result"]["invoice"]>
 export type InvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  emailDeliveries?: boolean | Prisma.Invoice$emailDeliveriesArgs<ExtArgs>
   payments?: boolean | Prisma.Invoice$paymentsArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
@@ -1905,6 +2148,7 @@ export type InvoiceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Invoice"
   objects: {
+    emailDeliveries: Prisma.$EmailDeliveryPayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
     organization: Prisma.$OrganizationPayload<ExtArgs>
     client: Prisma.$ClientPayload<ExtArgs>
@@ -1923,6 +2167,7 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     clientCompanyName: string | null
     clientBillingAddress: string | null
     clientTaxId: string | null
+    remindersEnabled: boolean
     subtotalMinor: bigint
     discountMinor: bigint
     taxRateBps: number
@@ -2331,6 +2576,7 @@ readonly fields: InvoiceFieldRefs;
  */
 export interface Prisma__InvoiceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  emailDeliveries<T extends Prisma.Invoice$emailDeliveriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$emailDeliveriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmailDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Invoice$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   client<T extends Prisma.ClientDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClientDefaultArgs<ExtArgs>>): Prisma.Prisma__ClientClient<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -2376,6 +2622,7 @@ export interface InvoiceFieldRefs {
   readonly clientCompanyName: Prisma.FieldRef<"Invoice", 'String'>
   readonly clientBillingAddress: Prisma.FieldRef<"Invoice", 'String'>
   readonly clientTaxId: Prisma.FieldRef<"Invoice", 'String'>
+  readonly remindersEnabled: Prisma.FieldRef<"Invoice", 'Boolean'>
   readonly subtotalMinor: Prisma.FieldRef<"Invoice", 'BigInt'>
   readonly discountMinor: Prisma.FieldRef<"Invoice", 'BigInt'>
   readonly taxRateBps: Prisma.FieldRef<"Invoice", 'Int'>
@@ -2788,6 +3035,30 @@ export type InvoiceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Invoices to delete.
    */
   limit?: number
+}
+
+/**
+ * Invoice.emailDeliveries
+ */
+export type Invoice$emailDeliveriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EmailDelivery
+   */
+  select?: Prisma.EmailDeliverySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EmailDelivery
+   */
+  omit?: Prisma.EmailDeliveryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailDeliveryInclude<ExtArgs> | null
+  where?: Prisma.EmailDeliveryWhereInput
+  orderBy?: Prisma.EmailDeliveryOrderByWithRelationInput | Prisma.EmailDeliveryOrderByWithRelationInput[]
+  cursor?: Prisma.EmailDeliveryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EmailDeliveryScalarFieldEnum | Prisma.EmailDeliveryScalarFieldEnum[]
 }
 
 /**

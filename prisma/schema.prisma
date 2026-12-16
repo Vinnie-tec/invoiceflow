@@ -87,6 +87,10 @@ enum AuditAction {
 
   PAYMENT_FAILED
   PAYMENT_ABANDONED
+
+  INVOICE_EMAIL_QUEUED
+  INVOICE_EMAIL_ACCEPTED
+  INVOICE_REMINDERS_CHANGED
 }
 
 model Client {
@@ -163,6 +167,10 @@ model Invoice {
   clientCompanyName    String?
   clientBillingAddress String?
   clientTaxId          String?
+
+  remindersEnabled Boolean @default(false)
+
+  emailDeliveries EmailDelivery[]
 
   subtotalMinor BigInt @default(0)
   discountMinor BigInt @default(0)
@@ -289,4 +297,53 @@ model WebhookEvent {
 
   @@index([status, nextAttemptAt])
   @@index([provider, reference])
+}
+
+enum EmailKind {
+  INVOICE
+  REMINDER
+}
+
+enum EmailDeliveryStatus {
+  QUEUED
+  ACCEPTED
+  SKIPPED
+  REVIEW
+}
+
+model EmailDelivery {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  invoiceId      String @db.Uuid
+
+  kind      EmailKind
+  status    EmailDeliveryStatus @default(QUEUED)
+  dedupeKey String              @unique
+
+  recipient   String
+  fromAddress String?
+  subject     String?
+  bodyText    String?
+  bodyHtml    String?
+  attachment  Bytes?
+
+  paymentTokenHash      String?   @unique
+  paymentTokenExpiresAt DateTime?
+  linkOrigin            String?
+
+  providerId     String?
+  attempts       Int       @default(0)
+  firstAttemptAt DateTime?
+  nextAttemptAt  DateTime  @default(now())
+  acceptedAt     DateTime?
+  lastError      String?
+
+  invoice Invoice @relation(fields: [organizationId, invoiceId], references: [organizationId, id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, nextAttemptAt])
+  @@index([organizationId, invoiceId, createdAt])
+  @@index([organizationId, invoiceId, kind, status])
 }

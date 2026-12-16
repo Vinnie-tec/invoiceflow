@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { PaymentLinkButton } from "@/features/payments/components/payment-link-button";
 
-import { ArrowLeft, Pencil, LockKeyhole } from "lucide-react";
+import { ArrowLeft, Pencil, LockKeyhole, Download } from "lucide-react";
 
 import { PageHeader } from "@/components/ui/page-header";
 
@@ -83,6 +83,19 @@ export default async function InvoiceDetailsPage({
           ) : undefined
         }
       />
+
+      {!isDraft && invoice.number && (
+  <div className="invoice-download">
+    <a
+      href={`${basePath}/${invoice.id}/pdf`}
+      className="button button--secondary invoice-download__button"
+      download
+    >
+      <Download size={18} aria-hidden="true" />
+      Download PDF
+    </a>
+  </div>
+)}
 
       <div className="invoice-details__status">
         <span className={`status-badge status-badge--${status}`}>

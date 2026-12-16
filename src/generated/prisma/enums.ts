@@ -38,7 +38,10 @@ export const AuditAction = {
   PAYMENT_INITIALIZED: 'PAYMENT_INITIALIZED',
   PAYMENT_RECONCILED: 'PAYMENT_RECONCILED',
   PAYMENT_FAILED: 'PAYMENT_FAILED',
-  PAYMENT_ABANDONED: 'PAYMENT_ABANDONED'
+  PAYMENT_ABANDONED: 'PAYMENT_ABANDONED',
+  INVOICE_EMAIL_QUEUED: 'INVOICE_EMAIL_QUEUED',
+  INVOICE_EMAIL_ACCEPTED: 'INVOICE_EMAIL_ACCEPTED',
+  INVOICE_REMINDERS_CHANGED: 'INVOICE_REMINDERS_CHANGED'
 } as const
 
 export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction]
@@ -81,3 +84,21 @@ export const WebhookEventStatus = {
 } as const
 
 export type WebhookEventStatus = (typeof WebhookEventStatus)[keyof typeof WebhookEventStatus]
+
+
+export const EmailKind = {
+  INVOICE: 'INVOICE',
+  REMINDER: 'REMINDER'
+} as const
+
+export type EmailKind = (typeof EmailKind)[keyof typeof EmailKind]
+
+
+export const EmailDeliveryStatus = {
+  QUEUED: 'QUEUED',
+  ACCEPTED: 'ACCEPTED',
+  SKIPPED: 'SKIPPED',
+  REVIEW: 'REVIEW'
+} as const
+
+export type EmailDeliveryStatus = (typeof EmailDeliveryStatus)[keyof typeof EmailDeliveryStatus]
