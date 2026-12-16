@@ -1,12 +1,11 @@
+import { Suspense } from "react";
 import { CheckCircle2, ShieldCheck } from "lucide-react";
 
 import { getPublicInvoice } from "@/features/payments/queries";
-
 import { formatMoney } from "@/features/invoices/money";
-
 import { CheckoutForm } from "@/features/payments/components/checkout-form";
 
-export default async function PublicPaymentPage({
+async function PublicPaymentContent({
   params,
 }: {
   params: Promise<{ token: string }>;
@@ -15,22 +14,17 @@ export default async function PublicPaymentPage({
 
   const invoice = await getPublicInvoice(token);
 
-  const money = (amount: bigint) =>
-    formatMoney(amount, invoice.currency);
+  const money = (amount: bigint) => formatMoney(amount, invoice.currency);
 
   const isPaid = invoice.status === "PAID";
 
   return (
     <div className="public-payment">
       <section className="public-payment__intro">
-        <span className="public-payment__eyebrow">
-          Payment request
-        </span>
+        <span className="public-payment__eyebrow">Payment request</span>
 
         <h1 className="public-payment__title">
-          {isPaid
-            ? "You're all paid up."
-            : "Complete your payment."}
+          {isPaid ? "You're all paid up." : "Complete your payment."}
         </h1>
 
         <p className="public-payment__description">
@@ -40,17 +34,13 @@ export default async function PublicPaymentPage({
 
       <article className="payment-card">
         <div className="payment-card__balance">
-          <span className="payment-card__label">
-            Outstanding balance
-          </span>
+          <span className="payment-card__label">Outstanding balance</span>
 
           <strong className="payment-card__amount">
             {money(invoice.balanceMinor)}
           </strong>
 
-          <span className="payment-card__currency">
-            {invoice.currency}
-          </span>
+          <span className="payment-card__currency">{invoice.currency}</span>
         </div>
 
         <dl className="payment-card__summary">
@@ -83,8 +73,7 @@ export default async function PublicPaymentPage({
             <h2>Payment complete</h2>
 
             <p>
-              This invoice has been fully settled.
-              Thank you for your payment.
+              This invoice has been fully settled. Thank you for your payment.
             </p>
           </div>
         ) : invoice.canPay ? (
@@ -98,8 +87,8 @@ export default async function PublicPaymentPage({
             <h2>Online payment unavailable</h2>
 
             <p>
-              Please contact the business that issued
-              this invoice for payment assistance.
+              Please contact the business that issued this invoice for payment
+              assistance.
             </p>
           </div>
         )}
@@ -107,9 +96,7 @@ export default async function PublicPaymentPage({
         <div className="payment-card__security">
           <ShieldCheck size={17} aria-hidden="true" />
 
-          <span>
-            Payments securely processed by Paystack.
-          </span>
+          <span>Payments securely processed by Paystack.</span>
         </div>
 
         <p className="payment-card__environment">
@@ -117,5 +104,26 @@ export default async function PublicPaymentPage({
         </p>
       </article>
     </div>
+  );
+}
+
+export default function PublicPaymentPage({
+  params,
+}: {
+  params: Promise<{ token: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="public-payment" aria-busy="true">
+          <section className="public-payment__intro">
+            <span className="public-payment__eyebrow">Payment request</span>
+            <h1 className="public-payment__title">Loading payment details...</h1>
+          </section>
+        </div>
+      }
+    >
+      <PublicPaymentContent params={params} />
+    </Suspense>
   );
 }
